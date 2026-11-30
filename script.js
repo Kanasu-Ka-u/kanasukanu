@@ -62,3 +62,24 @@
     }, {passive:true});
   }
 })();
+// Mobile menu injection
+(function(){
+  const nav = document.querySelector('nav');
+  if(!nav) return;
+  const links = nav.querySelector('.navlinks');
+  if(!links) return;
+  const btn = document.createElement('button');
+  btn.className = 'hamburger';
+  btn.setAttribute('aria-label','Open menu');
+  btn.textContent = '\u2630';
+  nav.appendChild(btn);
+
+  const menu = document.createElement('div');
+  menu.className = 'mobile-menu';
+  menu.innerHTML = '<button class="close-btn" aria-label="Close menu">\u2715</button>' + links.innerHTML;
+  document.body.appendChild(menu);
+
+  btn.addEventListener('click', ()=> menu.classList.add('open'));
+  menu.querySelector('.close-btn').addEventListener('click', ()=> menu.classList.remove('open'));
+  menu.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> menu.classList.remove('open')));
+})();

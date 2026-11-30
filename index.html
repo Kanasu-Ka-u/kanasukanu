@@ -21,7 +21,7 @@
       <a href="learning-paths.html">Learning Paths</a>
       <a href="technology.html">Technology</a>
       <a href="projects.html">Projects</a>
-      <a href="about.html">About</a>
+      <a href="workbooks.html">Workbooks</a>`n      <a href="about.html">About</a>
       <a href="journal.html">Journal</a>
       <a href="contact.html" class="cta-nav">Explore Programs</a>
     </div>
@@ -326,7 +326,7 @@
         <a href="learning-paths.html">Learning Paths</a>
         <a href="technology.html">Technology</a>
         <a href="projects.html">Projects</a>
-        <a href="about.html">About</a>
+        <a href="workbooks.html">Workbooks</a>`n      <a href="about.html">About</a>
         <a href="journal.html">Journal</a>
       </div>
       <div>
@@ -351,7 +351,7 @@
 <script type="module">
 import * as THREE from 'three';
 const canvas = document.getElementById('hero3d');
-if(canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+if(canvas && window.innerWidth >= 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(60, canvas.clientWidth/canvas.clientHeight, 0.1, 100);
   camera.position.z = 6;
@@ -366,7 +366,7 @@ if(canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
 
   // particles
   const pGeo = new THREE.BufferGeometry();
-  const count = 600;
+  const count = 300;
   const pos = new Float32Array(count*3);
   for(let i=0;i<count*3;i++) pos[i]=(Math.random()-0.5)*12;
   pGeo.setAttribute('position', new THREE.BufferAttribute(pos,3));

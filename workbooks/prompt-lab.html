@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prompt Lab — Kanasu Kāṇu</title>
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+<div class="container">
+  <nav>
+    <div class="logo"><img src="../logo.png" alt="Kanasu Kāṇu" style="height:42px;width:auto;" /></div>
+    <div class="navlinks">
+      <a href="../index.html">Home</a>
+      <a href="../workbooks.html">Workbooks</a>
+      <a href="prompt-lab.html">Prompt Lab</a>
+      <a href="prompt-simulator.html">Simulator</a>
+      <a href="prompt-exercise.html">Exercise</a>
+    </div>
+  </nav>
+</div>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <span class="eyebrow"><span class="dot"></span> Step 1</span>
+      <h1>AI Capabilities <span class="grad">Prompt Lab.</span></h1>
+      <p>Experiment with prompts and observe how wording changes the output.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div style="max-width:760px;">
+      <label style="display:block;margin-bottom:6px;font-size:.9rem;">Your prompt</label>
+      <textarea id="prompt" rows="5" style="width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:inherit;" placeholder="e.g. Explain quantum computing to a 10-year-old in 3 sentences."></textarea>
+      <div style="margin-top:14px;">
+        <button id="runBtn" class="btn btn-primary">Run prompt</button>
+      </div>
+      <div style="margin-top:24px;">
+        <h3>Simulated output</h3>
+        <div id="output" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;min-height:120px;color:var(--muted);white-space:pre-wrap;"></div>
+      </div>
+      <p style="color:var(--muted);font-size:.85rem;margin-top:14px;">This is a client-side simulation for learning. Real output requires an AI API.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const prompt = document.getElementById('prompt');
+  const runBtn = document.getElementById('runBtn');
+  const output = document.getElementById('output');
+  runBtn.addEventListener('click', function(){
+    const p = prompt.value.trim();
+    if(!p){ output.textContent = 'Please enter a prompt.'; return; }
+    const words = p.split(/\s+/).length;
+    let resp = 'Simulated response based on your prompt.\n\n';
+    if(words < 5) resp += 'Your prompt is short. Try adding context and constraints for better results.\n';
+    else if(words < 15) resp += 'Good prompt. A real model would produce a focused answer here.\n';
+    else resp += 'Detailed prompt. A real model would produce a thorough, structured answer here.\n';
+    resp += '\nTips: specify audience, length, format, and constraints to improve output quality.';
+    output.textContent = resp;
+  });
+})();
+</script>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Kanasu Kāṇu · Independent upskilling program · Your Town, India</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

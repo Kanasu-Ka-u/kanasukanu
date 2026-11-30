@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prompt Simulator — Kanasu Kāṇu</title>
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+<div class="container">
+  <nav>
+    <div class="logo"><img src="../logo.png" alt="Kanasu Kāṇu" style="height:42px;width:auto;" /></div>
+    <div class="navlinks">
+      <a href="../index.html">Home</a>
+      <a href="../workbooks.html">Workbooks</a>
+      <a href="prompt-lab.html">Prompt Lab</a>
+      <a href="prompt-simulator.html">Simulator</a>
+      <a href="prompt-exercise.html">Exercise</a>
+    </div>
+  </nav>
+</div>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <span class="eyebrow"><span class="dot"></span> Step 2</span>
+      <h1>Prompt <span class="grad">Simulator.</span></h1>
+      <p>Compare two prompts side by side and observe the difference.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="grid grid-2" style="grid-template-columns:1fr 1fr;gap:16px;">
+      <div>
+        <label style="display:block;margin-bottom:6px;font-size:.9rem;">Prompt A</label>
+        <textarea id="pa" rows="5" style="width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:inherit;"></textarea>
+      </div>
+      <div>
+        <label style="display:block;margin-bottom:6px;font-size:.9rem;">Prompt B</label>
+        <textarea id="pb" rows="5" style="width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:inherit;"></textarea>
+      </div>
+    </div>
+    <div style="margin-top:14px;"><button id="cmpBtn" class="btn btn-primary">Compare</button></div>
+    <div style="margin-top:24px;">
+      <h3>Comparison</h3>
+      <div id="result" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;color:var(--muted);white-space:pre-wrap;min-height:100px;"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  document.getElementById('cmpBtn').addEventListener('click', function(){
+    const a = document.getElementById('pa').value.trim();
+    const b = document.getElementById('pb').value.trim();
+    const r = document.getElementById('result');
+    if(!a || !b){ r.textContent = 'Enter both prompts.'; return; }
+    const wa = a.split(/\s+/).length, wb = b.split(/\s+/).length;
+    let out = 'Prompt A: ' + wa + ' words\nPrompt B: ' + wb + ' words\n\n';
+    out += wa > wb ? 'Prompt A is more detailed.\n' : (wb > wa ? 'Prompt B is more detailed.\n' : 'Both have similar length.\n');
+    out += '\nTip: clearer constraints and context usually improve output quality.';
+    r.textContent = out;
+  });
+})();
+</script>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Kanasu Kāṇu · Independent upskilling program · Your Town, India</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

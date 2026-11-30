@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prompt Exercise — Kanasu Kāṇu</title>
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+<div class="container">
+  <nav>
+    <div class="logo"><img src="../logo.png" alt="Kanasu Kāṇu" style="height:42px;width:auto;" /></div>
+    <div class="navlinks">
+      <a href="../index.html">Home</a>
+      <a href="../workbooks.html">Workbooks</a>
+      <a href="prompt-lab.html">Prompt Lab</a>
+      <a href="prompt-simulator.html">Simulator</a>
+      <a href="prompt-exercise.html">Exercise</a>
+    </div>
+  </nav>
+</div>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <span class="eyebrow"><span class="dot"></span> Step 3</span>
+      <h1>Build, Test, <span class="grad">Compare.</span></h1>
+      <p>Build your own prompt, test it, and compare results.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div style="max-width:760px;">
+      <label style="display:block;margin-bottom:6px;font-size:.9rem;">Your prompt</label>
+      <textarea id="p" rows="4" style="width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:inherit;"></textarea>
+      <div style="margin-top:14px;display:flex;gap:10px;">
+        <button id="testBtn" class="btn btn-primary">Test</button>
+        <button id="compareBtn" class="btn btn-ghost">Compare with baseline</button>
+      </div>
+      <div style="margin-top:24px;">
+        <h3>Result</h3>
+        <div id="res" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;color:var(--muted);white-space:pre-wrap;min-height:100px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const p = document.getElementById('p');
+  const res = document.getElementById('res');
+  document.getElementById('testBtn').addEventListener('click', function(){
+    const v = p.value.trim();
+    if(!v){ res.textContent='Enter a prompt first.'; return; }
+    res.textContent = 'Tested prompt (' + v.split(/\s+/).length + ' words).\n\nSimulated: output quality depends on clarity, context and constraints.\n\nTip: iterate and refine based on results.';
+  });
+  document.getElementById('compareBtn').addEventListener('click', function(){
+    const v = p.value.trim();
+    if(!v){ res.textContent='Enter a prompt first.'; return; }
+    res.textContent = 'Comparison with baseline:\n\nYour prompt: ' + v.split(/\s+/).length + ' words.\nBaseline: ~12 words typical.\n\nRefine for clarity and constraints.';
+  });
+})();
+</script>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Kanasu Kāṇu · Independent upskilling program · Your Town, India</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
