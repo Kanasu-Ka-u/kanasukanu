@@ -287,3 +287,7 @@ th{background:var(--card);font-weight:600;}
 @media (max-width:640px){
   .hero video{display:none;}
 }
+/* TOPBAR */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:8px 24px;background:var(--bg2);border-bottom:1px solid var(--border);font-size:.78rem;color:var(--muted);}
+.topbar span:first-child{font-weight:600;color:var(--text);}
+@media (max-width:640px){.topbar{flex-direction:column;gap:4px;text-align:center;}}
