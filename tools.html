@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free AI Tools for Schools — Training, Demos & Comparison</title>
+<meta name="description" content="A teacher-ready, projector-friendly page differentiating 40+ free AI tools for school training: chat LLMs, research, NotebookLM-style study tools, slides, image/video/music generation, no-code ML, automation, free APIs and local LLMs — with live demo links and a 60-minute lesson plan.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@500;700&display=swap');
+:root{
+  --ink:#1C1428; --ink2:#241A38; --paper:#FFF6E5; --paper2:#FFFBF2; --card:#FFFFFF;
+  --org:#FF7A1A; --pink:#F72585; --vio:#6C3BFF; --teal:#00A896; --yel:#FFC531; --grn:#1FA84F; --red:#D92D20;
+  --mut:#6B5E7E; --line:#1C1428; --soft:#F1E9FF; --tint-org:#FFF0DF; --tint-teal:#E2F6F1; --tint-pink:#FFEAF3;
+  --grad:linear-gradient(92deg,#6C3BFF,#F72585 48%,#FF7A1A);
+  --sh:6px 6px 0 var(--ink); --sh-sm:3px 3px 0 var(--ink);
+  --r:18px; --font:'Inter',system-ui,sans-serif; --disp:'Baloo 2','Noto Sans Kannada','Inter',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--yel)}
+img{max-width:100%}
+a{color:var(--vio)}
+h1,h2,h3{font-family:var(--disp);line-height:1.12;letter-spacing:.1px}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:22px}
+:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(255,251,242,.96);backdrop-filter:blur(8px);border-bottom:3px solid var(--ink)}
+.topbar-in{max-width:1180px;margin-inline:auto;padding:10px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}
+.brand-mark{background:var(--grad);color:#fff;font-family:var(--disp);font-weight:800;font-size:14px;padding:7px 10px;border:2px solid var(--ink);border-radius:9px;box-shadow:var(--sh-sm);transform:rotate(-3deg)}
+.topnav{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.topnav a{font-size:12.5px;font-weight:700;color:var(--ink);text-decoration:none;padding:6px 11px;border:2px solid transparent;border-radius:999px;transition:.15s}
+.topnav a:hover{background:var(--yel);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{background:radial-gradient(circle at 1.6px 1.6px, rgba(28,20,40,.13) 1.6px, transparent 0);background-size:26px 26px;background-color:var(--paper);padding:56px 0 44px;border-bottom:3px solid var(--ink);position:relative;overflow:hidden}
+.hero .kicker{display:inline-block;background:var(--vio);color:#fff;font-size:12px;font-weight:800;letter-spacing:.10em;text-transform:uppercase;padding:8px 16px;border:2px solid var(--ink);border-radius:999px;box-shadow:var(--sh-sm);transform:rotate(-1.2deg)}
+.hero h1{font-size:clamp(36px,5.6vw,62px);font-weight:800;margin:22px 0 14px;max-width:19ch}
+.hero h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:17.5px;color:#453857;max-width:62ch}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:28px 0 8px;max-width:860px}
+.stat{background:var(--card);border:2.5px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh-sm);padding:14px 18px;display:flex;flex-direction:column;gap:1px}
+.stat b{font-family:var(--disp);font-size:27px;font-weight:800;line-height:1.05}
+.stat span{font-size:12.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.stat:nth-child(1) b{color:var(--vio)} .stat:nth-child(2) b{color:var(--pink)} .stat:nth-child(3) b{color:var(--org)} .stat:nth-child(4) b{color:var(--teal)} .stat:nth-child(5) b{color:var(--grn)}
+.hero-logos{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-logo{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 15px 7px 9px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;box-shadow:2px 2px 0 var(--ink);transition:.15s}
+.hero-logo:hover{transform:translate(-1px,-2px);box-shadow:3px 4px 0 var(--ink);background:var(--yel)}
+.hero-logo img{width:22px;height:22px;border-radius:6px;object-fit:contain}
+.hero .btn,.hero .ghost{margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#fff;font-weight:800;font-size:15.5px;text-decoration:none;padding:13px 24px;border:2.5px solid var(--ink);border-radius:999px;box-shadow:var(--sh);transition:.15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.ghost{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);font-weight:800;font-size:15.5px;text-decoration:none;padding:13px 24px;border:2.5px solid var(--ink);border-radius:999px;box-shadow:var(--sh);transition:.15s}
+.ghost:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink);background:var(--yel)}
+
+/* ---------- toolbar ---------- */
+.toolbar{position:sticky;top:57px;z-index:55;background:var(--paper2);border-bottom:3px solid var(--ink);padding:14px 0 12px;box-shadow:0 6px 0 rgba(28,20,40,.06)}
+.toolbar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--mut)}
+#searchInput{font:inherit;font-size:15px;font-weight:600;padding:11px 16px;border:2.5px solid var(--ink);border-radius:999px;min-width:330px;background:#fff;box-shadow:var(--sh-sm)}
+#accessFilter{font:inherit;font-size:14px;font-weight:700;padding:11px 14px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;box-shadow:var(--sh-sm);cursor:pointer}
+.count{font-weight:800;font-size:13px;background:var(--yel);border:2px solid var(--ink);border-radius:999px;padding:7px 14px}
+.print-btn{font:inherit;font-weight:800;font-size:14px;background:var(--ink);color:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:10px 20px;box-shadow:var(--sh-sm);cursor:pointer;transition:.15s}
+.print-btn:hover{transform:translate(-1px,-2px);box-shadow:4px 5px 0 var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{font:inherit;font-size:13px;font-weight:700;padding:8px 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;cursor:pointer;transition:.15s}
+.pill:hover{background:var(--soft)}
+.pill.active{background:var(--ink);color:#fff;box-shadow:2px 2px 0 rgba(28,20,40,.35)}
+
+/* ---------- sections ---------- */
+.block{padding:52px 0 8px}
+.block .wrap{padding-bottom:0}
+.sec-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:24px}
+.sec-num{flex:none;width:58px;height:58px;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:28px;color:#fff;background:var(--grad);border:2.5px solid var(--ink);border-radius:16px;box-shadow:var(--sh-sm);transform:rotate(-3deg)}
+.sec-head h2{font-size:clamp(27px,3.4vw,38px);font-weight:800}
+.sec-head p{color:#53456B;font-size:16px;margin-top:6px;max-width:70ch}
+.sec-head p b{color:var(--ink)}
+
+/* category tiles */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px}
+.cat-tile{display:block;background:var(--card);border:2.5px solid var(--ink);border-radius:20px;box-shadow:var(--sh);padding:20px;text-decoration:none;color:var(--ink);transition:.16s}
+.cat-tile:hover{transform:translate(-2px,-3px) rotate(-.3deg);box-shadow:9px 9px 0 var(--ink)}
+.tile-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.tile-ic{flex:none;width:46px;height:46px;display:grid;place-items:center;font-family:var(--disp);font-weight:800;color:#fff;background:var(--vio);border:2px solid var(--ink);border-radius:12px;font-size:15px}
+.cat-tile:nth-child(2) .tile-ic{background:var(--pink)} .cat-tile:nth-child(3) .tile-ic{background:var(--teal)}
+.cat-tile:nth-child(4) .tile-ic{background:var(--org)} .cat-tile:nth-child(5) .tile-ic{background:var(--pink)}
+.cat-tile:nth-child(6) .tile-ic{background:var(--grn)} .cat-tile:nth-child(7) .tile-ic{background:var(--vio)}
+.cat-tile:nth-child(8) .tile-ic{background:var(--teal)} .cat-tile:nth-child(9) .tile-ic{background:var(--ink)}
+.tile-head h3{font-size:19px;font-weight:800}
+.cat-tile p{font-size:13.5px;color:#53456B}
+.cat-tile .use b,.cat-tile p b{color:var(--ink)}
+.dont{background:var(--tint-pink);border:2px dashed rgba(217,45,32,.5);border-radius:10px;padding:7px 11px;margin-top:8px;font-size:12.5px;color:#8A2432}
+.tile-count{display:inline-block;margin-top:12px;font-size:12px;font-weight:800;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:4px 12px}
+
+/* decide cards */
+.decide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.decide{background:var(--card);border:2.5px solid var(--ink);border-radius:20px;box-shadow:var(--sh);padding:20px;transition:.16s}
+.decide:hover{transform:translate(-2px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.decide .need{font-family:var(--disp);font-weight:800;font-size:19px;margin-bottom:8px}
+.pick-badge{display:inline-block;background:var(--soft);border:2px solid var(--ink);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:800;color:var(--vio);margin-bottom:10px}
+.decide .why{font-size:14px;color:#453857}
+.decide .not{font-size:13px;color:#8A2432;background:var(--tint-pink);border-left:5px solid var(--red);border-radius:8px;padding:8px 12px;margin-top:10px}
+
+/* gems */
+.gems-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.gem{background:linear-gradient(180deg,#FFFDF6,#FFF3EC);border:2.5px solid var(--ink);border-radius:20px;box-shadow:var(--sh);padding:20px;transition:.16s}
+.gem:hover{transform:translate(-2px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.gem-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.gem-top h3{font-size:20px;font-weight:800}
+.b-gem{margin-left:auto;background:var(--yel);border:2px solid var(--ink);border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:800;letter-spacing:.05em}
+.gem p{font-size:14px;color:#453857}
+.gem-links{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.gem-links a{font-size:13px;font-weight:800;color:var(--vio);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;background:#fff;box-shadow:2px 2px 0 var(--ink)}
+.gem-links a:hover{background:var(--yel)}
+
+/* purpose / ecosystems */
+.eco-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.eco{background:var(--card);border:2.5px solid var(--ink);border-radius:20px;box-shadow:var(--sh);padding:22px}
+.eco h3{font-size:21px;font-weight:800;margin-bottom:8px}
+.eco p,.eco li{font-size:14.5px;color:#453857}
+.eco ul{margin:8px 0 0 18px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--soft);border:2px dashed var(--vio);border-radius:14px;padding:12px 16px;margin-top:14px;font-weight:700;font-size:13.5px}
+.arrow{color:var(--pink);font-weight:800}
+
+/* tool cards (JS-rendered) */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.grid>*{background:var(--card);border:2.5px solid var(--ink);border-radius:20px;box-shadow:var(--sh);padding:18px;display:flex;flex-direction:column;gap:8px;transition:.16s}
+.grid>*:hover{transform:translate(-2px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.card-top{display:flex;align-items:center;gap:12px}
+.logo{flex:none;width:48px;height:48px;border:2px solid var(--ink);border-radius:13px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.logo img{width:34px;height:34px;object-fit:contain}
+.ini{font-family:var(--disp);font-weight:800;font-size:16px;color:#fff;background:var(--grad);width:100%;height:100%;display:grid;place-items:center}
+.card-top h3{font-size:18.5px;font-weight:800;line-height:1.2}
+.org{font-size:12.5px;font-weight:700;color:var(--mut)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--grn);border:1.5px solid var(--ink);margin-right:5px;vertical-align:1px}
+.desc{font-size:14px;color:#453857;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11.5px;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;background:var(--paper)}
+.chip.full{background:var(--tint-teal)} .chip.half{background:var(--tint-org)} .chip.zero{background:var(--tint-pink)}
+.badge{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--yel);border:2px solid var(--ink);border-radius:999px;padding:3px 10px}
+.demo{background:var(--soft);border:2px dashed rgba(108,59,255,.55);border-radius:12px;padding:10px 13px;font-size:13px;color:#3B2A63}
+.demo b{color:var(--vio)}
+.card-links{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:4px}
+.try{display:inline-flex;align-items:center;gap:6px;background:var(--grad);color:#fff;font-weight:800;font-size:14px;text-decoration:none;padding:10px 19px;border:2px solid var(--ink);border-radius:999px;box-shadow:var(--sh-sm);transition:.15s}
+.try:hover{transform:translate(-1px,-2px);box-shadow:4px 5px 0 var(--ink)}
+.card-links .ghost{padding:9px 17px;font-size:13.5px;box-shadow:var(--sh-sm);margin-top:0}
+.note{font-size:12.5px;color:var(--mut)}
+.strip{background:var(--ink);color:#EFE9FF;border-radius:16px;padding:16px 20px;font-size:14px;margin-top:18px;border:2.5px solid var(--ink)}
+.strip b{color:#fff}
+.strip a{color:var(--yel);font-weight:700}
+
+/* matrix */
+.matrix-wrap{overflow-x:auto;background:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:var(--sh)}
+#matrixTable{border-collapse:collapse;width:100%;min-width:980px;font-size:13px}
+#matrixTable th{background:var(--ink);color:#fff;font-family:var(--disp);font-weight:700;font-size:13.5px;text-align:left;padding:13px 14px;position:sticky;top:0}
+#matrixTable td{padding:11px 14px;border-bottom:1.5px solid #EDE4CF;color:#453857;vertical-align:top}
+#matrixTable tbody tr:hover td{background:var(--paper)}
+.toolcell{font-weight:800;color:var(--ink);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px;font-weight:600;color:var(--mut)}
+
+/* demo plan steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.step{background:var(--card);border:2.5px solid var(--ink);border-radius:20px;box-shadow:var(--sh);padding:20px}
+.step h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.step p,.step li{font-size:14px;color:#453857}
+.step .time{display:inline-block;background:var(--org);color:#fff;border:2px solid var(--ink);border-radius:999px;font-size:12px;font-weight:800;padding:4px 12px;margin-bottom:10px}
+.demo-check{list-style:none;margin-top:12px;display:grid;gap:7px}
+.demo-check li{background:var(--tint-teal);border:2px solid var(--ink);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600}
+.prep,.promptbank{background:var(--card);border:2.5px solid var(--ink);border-radius:20px;box-shadow:var(--sh);padding:22px;margin-top:18px}
+.prep h3,.promptbank h3{font-size:20px;font-weight:800;margin-bottom:8px}
+.prep li,.promptbank li{font-size:14.5px;color:#453857;margin-left:20px;margin-bottom:5px}
+
+/* safety */
+.safety-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.safety{background:var(--tint-pink);border:2.5px solid var(--ink);border-radius:20px;box-shadow:var(--sh);padding:20px}
+.safety h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.safety p,.safety li{font-size:14px;color:#5B2A35}
+
+/* footer */
+footer{background:var(--ink);color:#D9D2F2;margin-top:64px;padding:44px 0 34px;border-top:3px solid var(--ink)}
+footer p{font-size:14px;margin-bottom:10px;max-width:85ch}
+footer b{color:#fff}
+footer a{color:var(--yel)}
+
+@media (max-width:900px){.eco-grid{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .topbar-in{padding:9px 14px}
+  .brand{font-size:16px}
+  .topnav{flex-wrap:nowrap;overflow-x:auto;margin-left:0;width:100%;padding-bottom:4px;scrollbar-width:none}
+  .topnav::-webkit-scrollbar{display:none}
+  .topnav a{white-space:nowrap}
+  .hero{padding:38px 0 34px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .toolbar{top:96px}
+  #searchInput{min-width:0;width:100%}
+  .toolbar label{width:100%}
+  #accessFilter{flex:1;min-width:0}
+  .count{font-size:12px;padding:6px 10px;white-space:nowrap}
+  .sec-head{gap:12px}
+  .sec-num{width:46px;height:46px;font-size:22px}
+  .block{padding-top:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+@media print{
+  .topbar,.toolbar,.hero .btn,.hero .ghost,.print-btn,.pills{display:none!important}
+  body{background:#fff}
+  .hero{background:#fff;border-bottom:1px solid #999}
+  .grid>*,.decide,.gem,.eco,.step,.safety,.cat-tile{box-shadow:none!important;break-inside:avoid}
+  footer{background:#fff;color:#333;border-top:1px solid #999}
+  footer b{color:#000} footer a{color:#333}
+}
+
+</style>
+<style>/* legacy removed in Maker Lab redesign */</style>
+<style>/* legacy removed in Maker Lab redesign */</style>
+<style>/* legacy removed in Maker Lab redesign */</style>
+<style>/* legacy removed in Maker Lab redesign */</style>
+<style>/* legacy removed in Maker Lab redesign */</style>
+</head>
+<body>
+
+<!-- ===================== TOP NAV ===================== -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top"><span class="brand-mark">AI</span> Free AI Tools for Schools</a><a href="index.html" style="font-weight:800;font-size:13px;color:#1C1428;background:#FFC531;border:2px solid #1C1428;border-radius:999px;padding:6px 14px;text-decoration:none;box-shadow:2px 2px 0 #1C1428;margin-left:10px">&#8592; Kanasu K&#257;&#307;u</a>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="#blocks">Blocks</a><a href="#purpose">By Purpose</a><a href="#gems">Hidden Gems</a><a href="#choose">Choose Tool</a><a href="#chat">Chat LLMs</a><a href="#research">Research</a>
+      <a href="#study">Study &amp; Podcast</a><a href="#slides">Slides</a><a href="#media">Media</a>
+      <a href="#ml">ML / Vision</a><a href="#automation">Automation &amp; APIs</a><a href="#local">Local</a><a href="#teaching">Teachers</a>
+      <a href="#matrix">Comparison</a><a href="#demo-plan">Demo Plan</a><a href="#safety">Safety</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="kicker">Teacher Training Edition · 100% Free Options · No Code</span>
+    <h1>Every free AI tool your students need — <span class="hl">compared side by side.</span></h1>
+    <p class="sub">One page for the classroom projector: 69 free tools for chatting, research, podcasts, slides, images, video, machine learning and automation — each with what it does best, its free limits, a 2-minute classroom demo, and a direct <b>Try Live</b> link.</p>
+    <div class="hero-stats">
+      <div class="stat"><b>69</b><span>free tools linked</span></div>
+      <div class="stat"><b>8</b><span>categories</span></div>
+      <div class="stat"><b>10</b><span>capabilities compared</span></div>
+      <div class="stat"><b>60 min</b><span>ready lesson plan</span></div>
+      <div class="stat"><b>₹0</b><span>needed to start</span></div>
+    </div>
+    <div class="hero-logos" aria-label="Popular tools in this guide">
+      <a class="hero-logo" href="#chat"><img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/openai.svg" alt="ChatGPT logo" loading="lazy" onerror="this.remove()">ChatGPT</a>
+      <a class="hero-logo" href="#chat"><img src="https://cdn.simpleicons.org/googlegemini" alt="Gemini logo" loading="lazy" onerror="this.remove()">Gemini</a>
+      <a class="hero-logo" href="#chat"><img src="https://cdn.simpleicons.org/claude" alt="Claude logo" loading="lazy" onerror="this.remove()">Claude</a>
+      <a class="hero-logo" href="#chat"><img src="https://cdn.simpleicons.org/deepseek" alt="DeepSeek logo" loading="lazy" onerror="this.remove()">DeepSeek</a>
+      <a class="hero-logo" href="#research"><img src="https://www.google.com/s2/favicons?domain=consensus.app&amp;sz=64" alt="Consensus logo" loading="lazy" onerror="this.remove()">Consensus</a>
+      <a class="hero-logo" href="#study"><img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/notebooklm.svg" alt="Gemini Notebook logo" loading="lazy" onerror="this.remove()">Gemini Notebook</a>
+      <a class="hero-logo" href="#slides"><img src="https://www.google.com/s2/favicons?domain=gamma.app&amp;sz=64" alt="Gamma logo" loading="lazy" onerror="this.remove()">Gamma</a>
+      <a class="hero-logo" href="#ml"><img src="https://www.google.com/s2/favicons?domain=teachablemachine.withgoogle.com&amp;sz=64" alt="Teachable Machine logo" loading="lazy" onerror="this.remove()">Teachable Machine</a>
+      <a class="hero-logo" href="#automation"><img src="https://cdn.simpleicons.org/make" alt="Make logo" loading="lazy" onerror="this.remove()">Make</a>
+      <a class="hero-logo" href="#local"><img src="https://cdn.simpleicons.org/ollama" alt="Ollama logo" loading="lazy" onerror="this.remove()">Ollama</a>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-light" href="#demo-plan">Start the 60-min demo</a>
+      <a class="btn btn-teal" href="#matrix">See comparison matrix</a>
+      <button class="btn btn-outline" onclick="window.print()" type="button">Print teacher sheet</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ===================== FILTER TOOLBAR ===================== -->
+  <div class="toolbar" role="search">
+    <div class="toolbar-row">
+      <label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search a tool or job… e.g. podcast, slides, maths, no account" aria-label="Search tools"></label>
+      <select id="accessFilter" aria-label="Filter by access type">
+        <option value="all">All access types</option>
+        <option value="freetier">Free tier (account)</option>
+        <option value="noaccount">No account needed</option>
+        <option value="freeapi">Free API</option>
+        <option value="local">Runs on your PC (local)</option>
+        <option value="trial">Trial only — warn students</option>
+      </select>
+      <span class="count" id="resultCount"></span>
+      <button class="print-btn" onclick="window.print()" type="button">Print</button>
+    </div>
+    <div class="pills" id="catPills">
+      <button class="pill active" data-cat="all" type="button">All tools</button>
+      <button class="pill" data-cat="chat" type="button">Chat LLMs</button>
+      <button class="pill" data-cat="research" type="button">Research</button>
+      <button class="pill" data-cat="study" type="button">Study &amp; Podcast</button>
+      <button class="pill" data-cat="teaching" type="button">For Teachers</button>
+      <button class="pill" data-cat="slides" type="button">Slides</button>
+      <button class="pill" data-cat="media" type="button">Image · Video · Music</button>
+      <button class="pill" data-cat="ml" type="button">ML / Vision / Data</button>
+      <button class="pill" data-cat="automation" type="button">Automation &amp; Apps</button>
+      <button class="pill" data-cat="local" type="button">Local (your PC)</button>
+    </div>
+  </div>
+
+  <noscript>
+    <div style="background:#fff8ec;border:1px solid #f0d48a;border-radius:14px;padding:16px 20px;margin:18px 0">
+      <b>JavaScript is off.</b> Core tools: <a href="https://chatgpt.com/">ChatGPT</a> ·
+      <a href="https://chat.deepseek.com/">DeepSeek</a> · <a href="https://gemini.google.com/">Gemini</a> ·
+      <a href="https://www.perplexity.ai/">Perplexity</a> · <a href="https://elicit.com/">Elicit</a> ·
+      <a href="https://consensus.app/">Consensus</a> · <a href="https://notebooklm.google.com/">Gemini Notebook</a> ·
+      <a href="https://gamma.app/">Gamma</a> · <a href="https://teachablemachine.withgoogle.com/train">Teachable Machine</a> ·
+      <a href="https://www.make.com/">Make</a> · <a href="https://ollama.com/">Ollama</a>
+    </div>
+  </noscript>
+
+  <!-- ===================== CATEGORY BLOCKS OVERVIEW ===================== -->
+  <section class="block" id="blocks">
+    <div class="sec-head"><div class="sec-num" style="background:#0e9f8a">▦</div><div>
+      <h2>The 9 blocks — each block is a different job</h2>
+      <p>Start here in class. Every block below is a separate kind of AI job with its own colour. Click a block to jump to its tools, real logos and live demos.</p>
+    </div></div>
+    <div class="cat-grid">
+      <a class="cat-tile tb1" href="#chat"><div class="tile-head"><span class="tile-ic">CH</span><h3>1 · Chat LLMs</h3></div><p><b>Use for:</b> doubts, explanations, essays, maths steps, coding help.</p><p class="dont"><b>Not for:</b> trusting facts without checking a source.</p><span class="tile-count">10 tools ↓</span></a>
+      <a class="cat-tile tb2" href="#research"><div class="tile-head"><span class="tile-ic">RE</span><h3>2 · Research Papers</h3></div><p><b>Use for:</b> finding papers and evidence-based answers with citations.</p><p class="dont"><b>Not for:</b> general web news or your own class notes.</p><span class="tile-count">6 tools ↓</span></a>
+      <a class="cat-tile tb3" href="#study"><div class="tile-head"><span class="tile-ic">ST</span><h3>3 · Study &amp; Podcast</h3></div><p><b>Use for:</b> your PDF/notes → answers, revision podcasts, transcription.</p><p class="dont"><b>Not for:</b> searching the whole internet.</p><span class="tile-count">13 tools ↓</span></a>
+      <a class="cat-tile tb4" href="#slides"><div class="tile-head"><span class="tile-ic">SL</span><h3>4 · Slides &amp; Diagrams</h3></div><p><b>Use for:</b> notes/topic → finished deck, poster or diagram in minutes.</p><p class="dont"><b>Not for:</b> long research or deep explanation.</p><span class="tile-count">7 tools ↓</span></a>
+      <a class="cat-tile tb5" href="#media"><div class="tile-head"><span class="tile-ic">MD</span><h3>5 · Image · Video · Music</h3></div><p><b>Use for:</b> posters, animated science images, songs, presenter videos.</p><p class="dont"><b>Not for:</b> facts — always check text/licence/watermark.</p><span class="tile-count">8 tools ↓</span></a>
+      <a class="cat-tile tb6" href="#ml"><div class="tile-head"><span class="tile-ic">ML</span><h3>6 · Train Your Own AI</h3></div><p><b>Use for:</b> webcam/image/sound recognition and spreadsheet prediction.</p><p class="dont"><b>Not for:</b> chatting — here students <i>create</i> the model.</p><span class="tile-count">4 tools ↓</span></a>
+      <a class="cat-tile tb7" href="#automation"><div class="tile-head"><span class="tile-ic">AU</span><h3>7 · Automation &amp; Apps</h3></div><p><b>Use for:</b> multi-step tasks (form → sheet → message) and building apps.</p><p class="dont"><b>Not for:</b> one-off questions — use a chat LLM instead.</p><span class="tile-count">12 tools ↓</span></a>
+      <a class="cat-tile tb9" href="#teaching"><div class="tile-head"><span class="tile-ic">TE</span><h3>For Teachers · Lesson Tools</h3></div><p><b>Use for:</b> lesson plans, quizzes, worksheets, rubrics and feedback in minutes.</p><p class="dont"><b>Not for:</b> student research — teachers prepare, students learn.</p><span class="tile-count">4 tools ↓</span></a>
+      <a class="cat-tile tb8" href="#local"><div class="tile-head"><span class="tile-ic">LO</span><h3>9 · Local = on Your PC</h3></div><p><b>Use for:</b> private, offline, unlimited chat on the lab computer.</p><p class="dont"><b>Not for:</b> hardest questions — smaller and slower than cloud.</p><span class="tile-count">5 tools ↓</span></a>
+    </div>
+  </section>
+
+  <!-- ===================== BY PURPOSE: LEARNING FIRST ===================== -->
+  <section class="block tool-section" id="purpose">
+    <div class="sec-head"><div class="sec-num">P</div><div>
+      <h2>Start from the job — not from which AI is popular</h2>
+      <p>For teachers and students, choose by <b>learning, teaching, research, content creation and productivity</b>. Same job, different best tool — that is the differentiation to teach.</p>
+    </div></div>
+    <div style="overflow-x:auto">
+    <table class="promptbank">
+      <tr><th style="min-width:210px">Purpose</th><th style="min-width:300px">Best free tool(s) — click to open</th><th>Classroom note</th></tr>
+      <tr><td>Ask questions &amp; learn concepts</td><td><a href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Copilot</a> · <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a> · <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT Free</a></td><td>Explain first; then verify against the chapter in NotebookLM.</td></tr>
+      <tr><td>Research papers (read &amp; explain)</td><td><a href="https://www.scispace.com/" target="_blank" rel="noopener">SciSpace</a> · <a href="https://elicit.com/" target="_blank" rel="noopener">Elicit</a></td><td>SciSpace explains one hard PDF; Elicit tables many papers.</td></tr>
+      <tr><td>Find academic evidence</td><td><a href="https://consensus.app/" target="_blank" rel="noopener">Consensus ★</a></td><td>Answers only from published papers, with a Consensus Meter.</td></tr>
+      <tr><td>Discover related papers</td><td><a href="https://www.researchrabbit.ai/" target="_blank" rel="noopener">ResearchRabbit ★</a></td><td>Visual network from seed papers — ideal for thesis/dissertation.</td></tr>
+      <tr><td>Study from PDFs / notes</td><td><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">NotebookLM</a> · <a href="https://anythingllm.com/download" target="_blank" rel="noopener">AnythingLLM ★ (local)</a></td><td>NotebookLM = cloud + podcast. AnythingLLM = files stay on the PC.</td></tr>
+      <tr><td>Create AI podcasts from notes</td><td><a href="https://notebooklm.google.com/" target="_blank" rel="noopener">NotebookLM</a> · <a href="https://notegpt.io/" target="_blank" rel="noopener">NoteGPT</a></td><td>Upload chapter → two-host audio. Great for revision commutes.</td></tr>
+      <tr><td>Generate presentations</td><td><a href="https://gamma.app/" target="_blank" rel="noopener">Gamma</a> · <a href="https://www.canva.com/education/" target="_blank" rel="noopener">Canva / Canva Education</a></td><td>Gamma = fastest deck. Canva Education is 100% free for eligible K-12 only.</td></tr>
+      <tr><td>Create quizzes (teachers)</td><td><a href="https://wayground.com/" target="_blank" rel="noopener">Quizizz AI (Wayground)</a> · <a href="https://www.magicschool.ai/" target="_blank" rel="noopener">MagicSchool</a></td><td>From PDF/prompt/link in minutes; live or homework mode.</td></tr>
+      <tr><td>Create flashcards &amp; revise</td><td><a href="https://quizlet.com/ai" target="_blank" rel="noopener">Quizlet</a> · <a href="https://apps.ankiweb.net/" target="_blank" rel="noopener">Anki + AI-generated cards</a></td><td>Quizlet = quick sets/games. Anki = serious spaced repetition; use an LLM only to draft cards.</td></tr>
+      <tr><td>Maths / science solving</td><td><a href="https://www.wolframalpha.com/" target="_blank" rel="noopener">Wolfram Alpha</a></td><td>Exact computed answers &amp; graphs free. Step-by-step solutions are Pro — teach that limit.</td></tr>
+      <tr><td>Programming learning</td><td><a href="https://github.com/copilot/" target="_blank" rel="noopener">GitHub Copilot Free / Student</a> · <a href="https://replit.com/" target="_blank" rel="noopener">Replit</a></td><td>Verified students get Copilot Student free. Replit: Starter closed to new builders (Nov 2026) — trial/education only; see card.</td></tr>
+      <tr><td>Note-taking</td><td><a href="https://obsidian.md/" target="_blank" rel="noopener">Obsidian</a> · <a href="https://www.notion.com/" target="_blank" rel="noopener">Notion Free</a></td><td>Obsidian app is free without limits, files stay local. Notion AI on Free is only a limited trial.</td></tr>
+      <tr><td>Mind maps from material</td><td><a href="https://gitmind.com/" target="_blank" rel="noopener">GitMind</a> · <a href="https://mapify.so/" target="_blank" rel="noopener">Mapify</a></td><td>GitMind free is capped. Mapify free = 30 one-time credits only — one class demo, not a term plan.</td></tr>
+      <tr><td>Language learning</td><td><a href="https://www.duolingo.com/" target="_blank" rel="noopener">Duolingo</a></td><td>All courses free with ads + Hearts/Energy limits. Habit builder, not full exam prep alone.</td></tr>
+      <tr><td>Writing assistance</td><td><a href="https://www.grammarly.com/" target="_blank" rel="noopener">Grammarly Free</a></td><td>Spelling/grammar + tone view + 100 AI prompts/month. Full rewrites are Pro.</td></tr>
+      <tr><td>Image generation</td><td><a href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Copilot / Bing</a> · <a href="https://leonardo.ai/" target="_blank" rel="noopener">Leonardo</a> · <a href="https://www.adobe.com/products/firefly.html" target="_blank" rel="noopener">Firefly</a></td><td>Ideogram renders text best but new accounts now start with 0 free credits — teacher examples only.</td></tr>
+      <tr><td>Video lessons &amp; edits</td><td><a href="https://www.capcut.com/" target="_blank" rel="noopener">CapCut</a> · <a href="https://www.heygen.com/" target="_blank" rel="noopener">HeyGen</a> · <a href="https://klingai.com/" target="_blank" rel="noopener">Kling</a></td><td>CapCut basics free; advanced AI features/credits are Pro — test export before homework.</td></tr>
+      <tr><td>Automation (office tasks)</td><td><a href="https://www.activepieces.com/" target="_blank" rel="noopener">Activepieces ★</a> · <a href="https://n8n.io/" target="_blank" rel="noopener">n8n</a> · <a href="https://www.make.com/" target="_blank" rel="noopener">Make</a></td><td>Activepieces: free cloud 1,000 credits/mo + MIT self-host. n8n: self-host free, more technical.</td></tr>
+      <tr><td>Build your own AI app / RAG</td><td><a href="https://dify.ai/" target="_blank" rel="noopener">Dify ★</a> · Flowise (archived)</td><td>Dify Sandbox is free to try; self-host Community Edition with Docker. Flowise = teach the concept, build new in Dify.</td></tr>
+      <tr><td>Lesson plans &amp; feedback (teachers)</td><td><a href="https://www.magicschool.ai/" target="_blank" rel="noopener">MagicSchool</a> · <a href="https://www.briskteaching.com/" target="_blank" rel="noopener">Brisk Teaching</a></td><td>MagicSchool Free for teachers (standard limits). Brisk Free Forever works inside Docs/Slides/Word.</td></tr>
+    </table>
+    </div>
+    <div class="eco-grid">
+      <div class="eco eco-student"><h3>Student — one complete free ecosystem</h3><p class="chain"><b>Copilot</b> <span class="arrow">→</span> explain doubts<br><b>NotebookLM</b> <span class="arrow">→</span> study PDFs + podcasts + exam revision<br><b>SciSpace</b> <span class="arrow">→</span> understand hard papers<br><b>ResearchRabbit ★</b> <span class="arrow">→</span> discover connected papers<br><b>Obsidian</b> <span class="arrow">→</span> keep your own linked notes<br><b>Gamma</b> <span class="arrow">→</span> present the project</p><p style="font-size:13.5px;color:var(--muted)">Add Quizlet/Anki for revision drilling and Wolfram Alpha to check maths — still ₹0.</p></div>
+      <div class="eco eco-teacher"><h3>Teacher — one complete free ecosystem</h3><p class="chain"><b>Copilot</b> <span class="arrow">→</span> draft &amp; explain<br><b>MagicSchool</b> <span class="arrow">→</span> lesson plans, quizzes, rubrics, worksheets<br><b>Canva for Education</b> <span class="arrow">→</span> slides, posters, certificates (eligible K-12)<br><b>NotebookLM</b> <span class="arrow">→</span> teaching material → study guides + podcasts<br><b>Quizizz (Wayground)</b> <span class="arrow">→</span> assess live or as homework<br><b>Gamma</b> <span class="arrow">→</span> fast deck from the same material</p><p style="font-size:13.5px;color:var(--muted)">Add Brisk inside Google Docs for feedback drafts you approve before posting.</p></div>
+    </div>
+    <div class="top5"><h3>Top 5 free AI tools in education right now — and why</h3>
+      <p><b>1. NotebookLM</b> — study, podcasts and answers restricted to your own materials (exams, IELTS/VTU revision).</p>
+      <p><b>2. Copilot</b> — free reasoning and explanations, with web search and images in one place.</p>
+      <p><b>3. SciSpace</b> — research papers explained in simple language, with chat.</p>
+      <p><b>4. ResearchRabbit ★</b> — paper discovery around your topic for projects and dissertations.</p>
+      <p><b>5. Gamma</b> — a prompt becomes a presentation.</p>
+      <p style="margin-top:8px">Together: research → learning → revision → podcast → slides → lesson prep → quizzes/flashcards — almost everything a student or teacher needs, with little or no coding.</p>
+    </div>
+  </section>
+
+  <!-- ===================== HIDDEN GEMS ===================== -->
+  <section class="block tool-section" id="gems">
+    <div class="sec-head"><div class="sec-num">◆</div><div>
+      <h2>Hidden Gems — most people don’t know these</h2>
+      <p>Six lesser-known tools that beat the famous ones at one specific school job. Gold badge ★ = Hidden Gem on their full cards below.</p>
+    </div></div>
+    <div class="gem-grid">
+      <div class="gem"><div class="gem-top"><div class="logo"><span class="ini">Co</span><img src="https://www.google.com/s2/favicons?domain=consensus.app&amp;sz=128" alt="Consensus logo" loading="lazy" onerror="this.remove()"></div><div><h3>Consensus ★</h3><div class="org">Research answers from published papers</div></div></div><p><span class="why">Why it’s a gem:</span> asks peer-reviewed papers instead of the whole web and shows a Consensus Meter. Great Google Scholar alternative for evidence questions.</p><p><b>Free:</b> basic search + 10 Pro messages and 3 Deep reviews/month.</p><div class="gem-links"><a class="try" href="https://consensus.app/" target="_blank" rel="noopener">Try free ↗</a><a class="ghost" href="#research">See card ↓</a></div></div>
+      <div class="gem"><div class="gem-top"><div class="logo"><span class="ini">RR</span><img src="https://www.google.com/s2/favicons?domain=researchrabbit.ai&amp;sz=128" alt="ResearchRabbit logo" loading="lazy" onerror="this.remove()"></div><div><h3>ResearchRabbit ★</h3><div class="org">Visual networks of research papers</div></div></div><p><span class="why">Why it’s a gem:</span> seed it with a few papers and it maps everything connected to them — excellent for thesis and literature-review hunting.</p><p><b>Free:</b> reported free forever — unlimited searches/collections, up to 50 seed papers.</p><div class="gem-links"><a class="try" href="https://www.researchrabbit.ai/" target="_blank" rel="noopener">Try free ↗</a><a class="ghost" href="#research">See card ↓</a></div></div>
+      <div class="gem"><div class="gem-top"><div class="logo"><span class="ini">Ap</span><img src="https://www.google.com/s2/favicons?domain=activepieces.com&amp;sz=128" alt="Activepieces logo" loading="lazy" onerror="this.remove()"></div><div><h3>Activepieces ★</h3><div class="org">Free open-source Zapier alternative</div></div></div><p><span class="why">Why it’s a gem:</span> visual flows + AI agents + tables, MIT-licensed. Its pricing is friendlier for schools: one credit runs a <i>whole flow</i>, not per step like Zapier tasks.</p><p><b>Free:</b> cloud $0 forever, 1,000 credits/month, unlimited flows, up to 5 users, no card. Self-host with Docker free.</p><div class="gem-links"><a class="try" href="https://www.activepieces.com/" target="_blank" rel="noopener">Try free ↗</a><a class="ghost" href="#automation">See card ↓</a></div></div>
+      <div class="gem"><div class="gem-top"><div class="logo"><span class="ini">Di</span><img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/dify.svg" alt="Dify logo" loading="lazy" onerror="this.remove()"></div><div><h3>Dify ★</h3><div class="org">Build ChatGPT-like apps, no code</div></div></div><p><span class="why">Why it’s a gem:</span> visual canvas for chatbots, agents and workflows <i>plus</i> RAG knowledge bases from your PDFs — publish as web app or API.</p><p><b>Free:</b> Cloud Sandbox — 200 message credits, 5 apps, 50 knowledge documents. Community Edition self-hosts free with Docker (IT task).</p><div class="gem-links"><a class="try" href="https://dify.ai/" target="_blank" rel="noopener">Try Sandbox ↗</a><a class="ghost" href="#automation">See card ↓</a></div></div>
+      <div class="gem"><div class="gem-top"><div class="logo"><span class="ini">Fl</span><img src="https://www.google.com/s2/favicons?domain=flowiseai.com&amp;sz=128" alt="Flowise logo" loading="lazy" onerror="this.remove()"></div><div><h3>Flowise ★</h3><div class="org">Visual drag-and-drop LLM builder</div></div></div><p><span class="why">Why it’s a gem:</span> “Node-RED for LLMs” — drag LangChain-style nodes (model, retriever, memory, tools) into assistants/chatflows/agentflows with RAG.</p><p><b>Free:</b> open-source self-host.</p><span class="warn"><b>Teacher warning:</b> the project is now archived/sunsetting (2026). Use it to <i>teach the concept</i> on the projector; build new school projects in Dify instead.</span><div class="gem-links"><a class="try" href="https://flowiseai.com/" target="_blank" rel="noopener">Open Flowise ↗</a><a class="ghost" href="#automation">See card ↓</a></div></div>
+      <div class="gem"><div class="gem-top"><div class="logo"><span class="ini">AL</span><img src="https://www.google.com/s2/favicons?domain=anythingllm.com&amp;sz=128" alt="AnythingLLM logo" loading="lazy" onerror="this.remove()"></div><div><h3>AnythingLLM ★</h3><div class="org">Your personal AI knowledge assistant</div></div></div><p><span class="why">Why it’s a gem:</span> upload PDFs/documents/notes and chat with them locally — NotebookLM-style help where the files never leave the school PC, plus agents.</p><p><b>Free:</b> MIT open-source desktop app, one-click install, no account. Multi-user server version is a Docker/IT setup.</p><div class="gem-links"><a class="try" href="https://anythingllm.com/download" target="_blank" rel="noopener">Download free ↗</a><a class="ghost" href="#local">See card ↓</a></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== CHOOSE IN 30 SECONDS ===================== -->
+  <section class="block" id="choose">
+    <div class="sec-head"><div class="sec-num">1</div><div>
+      <h2>Choose the right tool in 30 seconds</h2>
+      <p>The most important lesson for students: <b>different AI tools are different kinds of experts.</b> A blank cell in the comparison does not mean "bad tool" — it means "not its job".</p>
+    </div></div>
+    <div class="decide-grid">
+      <div class="decide"><div class="need">Fast answer / doubt clearing</div><div class="pick"><span class="pick-badge">ChatGPT Free · DeepSeek</span></div><p class="why">ChatGPT has near-unlimited text chat; DeepSeek has no published cap and no paid chat plan.</p><p class="not">Avoid Perplexity here — it is built for sourced web answers, not quick chat.</p></div>
+      <div class="decide"><div class="need">Answer from the live internet, with links</div><div class="pick"><span class="pick-badge">Perplexity Free</span></div><p class="why">Every answer carries citations you can open and check.</p><p class="not">Avoid DeepSeek/ChatGPT alone — they can answer confidently without opening sources.</p></div>
+      <div class="decide"><div class="need">Answer only from research papers</div><div class="pick"><span class="pick-badge">Consensus · Elicit</span></div><p class="why">Consensus answers from peer-reviewed papers; Elicit pulls data from many papers into a table.</p><p class="not">Avoid Perplexity — it mixes blogs/websites with papers.</p></div>
+      <div class="decide"><div class="need">Answer only from MY notes / PDF</div><div class="pick"><span class="pick-badge">Gemini Notebook (NotebookLM)</span></div><p class="why">It is restricted to sources you upload, and cites them.</p><p class="not">Avoid normal chatbots — they add outside knowledge you cannot verify.</p></div>
+      <div class="decide"><div class="need">Podcast from my notes</div><div class="pick"><span class="pick-badge">Gemini Notebook · NoteGPT</span></div><p class="why">Upload the chapter, get a two-host audio discussion in minutes.</p><p class="not">Avoid ElevenLabs first — it needs you to write/edit the full script.</p></div>
+      <div class="decide"><div class="need">Slides from a topic / notes</div><div class="pick"><span class="pick-badge">Gamma · Canva</span></div><p class="why">Gamma builds a full editable deck from one prompt; Canva gives design control and templates.</p><p class="not">Avoid a chatbot — you get text, not a designed deck.</p></div>
+      <div class="decide"><div class="need">Train a computer to see / hear</div><div class="pick"><span class="pick-badge">Teachable Machine</span></div><p class="why">100% free in the browser; students train image, sound or pose models live with a webcam.</p><p class="not">Avoid chatbots — they cannot be trained by students on their own examples.</p></div>
+      <div class="decide"><div class="need">Automate school office work</div><div class="pick"><span class="pick-badge">Make · n8n</span></div><p class="why">Make is visual drag-and-drop; n8n is low-code and can be self-hosted free by a technical teacher.</p><p class="not">Avoid a single chatbot — it cannot watch a form and update a sheet by itself.</p></div>
+      <div class="decide"><div class="need">Private / offline classroom work</div><div class="pick"><span class="pick-badge">Ollama · LM Studio (local)</span></div><p class="why">Models run on the school PC; nothing is uploaded; unlimited and free after download.</p><p class="not">Avoid Arena/DeepSeek for private text — chats may be shared, published or used for training.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== 2 CHAT LLMs ===================== -->
+  <section class="block tool-section" id="chat" data-section="chat">
+    <div class="sec-head"><div class="sec-num">2</div><div>
+      <h2>Chat LLMs — reasoning, writing, doubts</h2>
+      <p>All of these are Narrow AI chatbots. They differ in <b>limits, sources, privacy and style</b> — perfect for a live "same prompt, compare answers" demo.</p>
+    </div></div>
+    <div class="grid" id="grid-chat"></div>
+    <div class="strip"><b>Try many models in one place (free):</b>
+      <a href="https://huggingface.co/chat" target="_blank" rel="noopener">HuggingChat — open models ↗</a> ·
+      <a href="https://arena.ai" target="_blank" rel="noopener">Arena — blind A/B battle (chats may be public!) ↗</a> ·
+      <a href="https://poe.com" target="_blank" rel="noopener">Poe — many bots, free daily points ↗</a> ·
+      <a href="https://openrouter.ai/chat" target="_blank" rel="noopener">OpenRouter Chat — :free API models ↗</a>
+    </div>
+  </section>
+
+  <!-- ===================== 3 RESEARCH ===================== -->
+  <section class="block tool-section" id="research" data-section="research">
+    <div class="sec-head"><div class="sec-num">3</div><div>
+      <h2>Research tools — find and trust papers</h2>
+      <p>Teach students the chain: <b>find papers (Semantic Scholar) → map the field (ResearchRabbit) → get the evidence answer (Consensus) → build a review table (Elicit).</b></p>
+    </div></div>
+    <div class="grid" id="grid-research"></div>
+  </section>
+
+  <!-- ===================== 4 STUDY & PODCAST ===================== -->
+  <section class="block tool-section" id="study" data-section="study">
+    <div class="sec-head"><div class="sec-num">4</div><div>
+      <h2>Study from your own files — notes, podcasts &amp; speech</h2>
+      <p>Upload a chapter → ask questions with citations → listen to it as a podcast → transcribe a student's recording. This is the NotebookLM family.</p>
+    </div></div>
+    <div class="grid" id="grid-study"></div>
+  </section>
+
+  <!-- ===================== 5 SLIDES ===================== -->
+  <section class="block tool-section" id="slides" data-section="slides">
+    <div class="sec-head"><div class="sec-num">5</div><div>
+      <h2>Slides &amp; visuals — topic/notes to a deck</h2>
+      <p>Gamma wins on speed, Canva on design, Napkin on diagrams, SlidesAI inside Google Slides. Credits/watermarks differ — check before the class demo.</p>
+    </div></div>
+    <div class="grid" id="grid-slides"></div>
+  </section>
+
+  <!-- ===================== 6 MEDIA ===================== -->
+  <section class="block tool-section" id="media" data-section="media">
+    <div class="sec-head"><div class="sec-num">6</div><div>
+      <h2>Generate media — image, video, music, avatar</h2>
+      <p>Same prompt in two image tools shows spelling of text, style and watermark differences. Free plans are usually <b>personal-use only</b> with watermarks.</p>
+    </div></div>
+    <div class="grid" id="grid-media"></div>
+    <div class="strip"><b>Also try (free trials):</b>
+      <a href="https://lumalabs.ai" target="_blank" rel="noopener">Luma Dream Machine — video ↗</a> ·
+      <a href="https://pixverse.ai" target="_blank" rel="noopener">PixVerse — short video ↗</a> ·
+      <a href="https://runwayml.com" target="_blank" rel="noopener">Runway — 125 one-time credits ↗</a> ·
+      <a href="https://www.capcut.com" target="_blank" rel="noopener">CapCut — free video editor + auto captions ↗</a>
+    </div>
+  </section>
+
+  <!-- ===================== 7 ML ===================== -->
+  <section class="block tool-section" id="ml" data-section="ml">
+    <div class="sec-head"><div class="sec-num">7</div><div>
+      <h2>No-code machine learning — train it yourself</h2>
+      <p>The only section where students <b>create</b> an AI model instead of only chatting with one. Ideal final demo: webcam + Teachable Machine.</p>
+    </div></div>
+    <div class="grid" id="grid-ml"></div>
+  </section>
+
+  <!-- ===================== 8 AUTOMATION ===================== -->
+  <section class="block tool-section" id="automation" data-section="automation">
+    <div class="sec-head"><div class="sec-num">8</div><div>
+      <h2>Automation, agents, app builders &amp; free APIs</h2>
+      <p>Capability 7 (autonomous action): tools that <b>do multi-step tasks</b>, not just answer. Most need a free account; APIs need a free key pasted into Make/n8n/Bolt.</p>
+    </div></div>
+    <div class="grid" id="grid-automation"></div>
+    <div class="strip" id="apis"><b>Free API playgrounds (teacher makes the key once, students only watch/use the app):</b>
+      <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio ↗</a> ·
+      <a href="https://console.groq.com/" target="_blank" rel="noopener">Groq Console ↗</a> ·
+      <a href="https://openrouter.ai/models?max_price=0" target="_blank" rel="noopener">OpenRouter :free models ↗</a> ·
+      <a href="https://developers.cloudflare.com/workers-ai/" target="_blank" rel="noopener">Cloudflare Workers AI ↗</a> ·
+      <a href="https://dashboard.cohere.com/api-keys" target="_blank" rel="noopener">Cohere Trial keys ↗</a><br>
+      <span style="font-size:13px">Not free APIs (pay-per-token, <b>do not promise students free</b>): OpenAI API, Claude API, DeepSeek API, xAI API. Cerebras/Together = trial credits only. GitHub Models was retired in 2026.</span>
+    </div>
+  </section>
+
+  <!-- ===================== 9 LOCAL ===================== -->
+  <section class="block tool-section" id="local" data-section="local">
+    <div class="sec-head"><div class="sec-num">9</div><div>
+      <h2>Local LLMs — free, unlimited, offline, private</h2>
+      <p>Install once on the lab PC, download a model, switch off Wi-Fi and chat. Best demonstration of <b>privacy and "AI lives on this machine"</b>.</p>
+    </div></div>
+    <div class="grid" id="grid-local"></div>
+    <div class="strip"><b>Pick by RAM —</b> 8 GB: Gemma 4 E2B / Qwen 3.5 4B / Llama 3.2 3B · 16 GB: Qwen 3.5 9B / Gemma 4 12B / gpt-oss-20b · 24 GB+: Qwen 3.8 27B (coding) / Gemma 4 26B. Commands: <code>ollama run qwen3.5:9b</code> · <code>ollama run gemma4:e4b</code> · <code>ollama run llama3.2:3b</code></div>
+  </section>
+
+  <!-- ===================== FOR TEACHERS ===================== -->
+  <section class="block tool-section" id="teaching">
+    <div class="sec-head"><div class="sec-num">T</div><div>
+      <h2>For Teachers — plan less, teach more</h2>
+      <p>Built for the teacher’s week: lesson plans, quizzes, worksheets, rubrics, feedback and parent-ready materials. Students learn from these; teachers prepare with these.</p>
+    </div></div>
+    <div class="grid" id="grid-teaching"></div>
+    <div class="strip"><b>Teacher tip:</b> keep student work out of cloud tools unless your school policy allows it. Brisk drafts feedback that the teacher approves before posting; MagicSchool is built for classroom privacy — still check your school’s data rules first.</div>
+  </section>
+
+  <!-- ===================== 10 MATRIX ===================== -->
+  <section class="block" id="matrix">
+    <div class="sec-head"><div class="sec-num">10</div><div>
+      <h2>Comparison matrix — how tools really differ</h2>
+      <p>Score = strength at that job in the <b>free</b> version. Scroll sideways on mobile. Use this table as the students' worksheet.</p>
+    </div></div>
+    <div class="matrix-wrap">
+      <table class="matrix" id="matrixTable">
+        <thead><tr>
+          <th>Tool</th><th>Reasoning<br>&amp; chat</th><th>Research<br>&amp; citations</th><th>Writing /<br>NLP</th><th>Study ·<br>Slides/Podcast</th>
+          <th>Image<br>gen</th><th>Video<br>gen</th><th>Audio /<br>Speech</th><th>Vision ·<br>ML/Data</th><th>Automate<br>/ API·App</th><th>Offline /<br>local</th><th>Teacher note</th>
+        </tr></thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <span><span class="dot full">●</span> <b>Core strength</b></span>
+      <span><span class="dot half">◐</span> <b>Basic / partial</b></span>
+      <span><span class="dot zero">○</span> <b>Not its job</b></span>
+      <span>Lesson: choose by the empty circles as much as by the full ones.</span>
+    </div>
+  </section>
+
+  <!-- ===================== 11 DEMO PLAN ===================== -->
+  <section class="block" id="demo-plan">
+    <div class="sec-head"><div class="sec-num">11</div><div>
+      <h2>60-minute classroom training plan</h2>
+      <p>Projector-first, no student accounts needed for most steps. Tick steps off as you teach.</p>
+    </div></div>
+    <p class="progress" id="progressText">0 of 7 demo steps completed</p>
+    <div class="timeline">
+      <div class="step"><span class="time">0–5 min</span><h3>AI is many narrow experts</h3><p>Show the matrix. Ask: "Which tool would you use to train a computer to recognise a mango?"</p><ul><li>Intro: Narrow AI vs AGI</li><li>Capability map (learn, reason, perceive, generate, act)</li></ul><label><input type="checkbox" class="demo-check"> I taught the capability map</label></div>
+      <div class="step"><span class="time">5–15 min</span><h3>LLM bake-off: same prompt × 3 tools</h3><p>Prompt bank A in ChatGPT, Claude and DeepSeek side by side.</p><ul><li>Notice: depth, tone, structure, limits</li><li>Students vote: best for homework? for an essay?</li></ul><label><input type="checkbox" class="demo-check"> Bake-off displayed and voted</label></div>
+      <div class="step"><span class="time">15–25 min</span><h3>Web vs papers vs my PDF</h3><p>Same question in Perplexity, Consensus and Gemini Notebook (with a school PDF).</p><ul><li>Only NotebookLM is restricted to your file</li><li>Check one citation aloud with the class</li></ul><label><input type="checkbox" class="demo-check"> Citation checked live</label></div>
+      <div class="step"><span class="time">25–35 min</span><h3>Notes → podcast → slides</h3><p>Play 60 seconds of NotebookLM Audio Overview, then generate the same notes as a Gamma deck.</p><ul><li>Ask: which helped you learn this faster?</li><li>Show Gamma badge/credit limit honestly</li></ul><label><input type="checkbox" class="demo-check"> Podcast + deck compared</label></div>
+      <div class="step"><span class="time">35–45 min</span><h3>Image prompt challenge</h3><p>One poster prompt (with text) in Leonardo, Firefly and Bing.</p><ul><li>Vote on spelling, style, watermark</li><li>Rule: free = personal use, check licence</li></ul><label><input type="checkbox" class="demo-check"> Image vote completed</label></div>
+      <div class="step"><span class="time">45–55 min</span><h3>Students train an AI (live)</h3><p>Teachable Machine: mug vs notebook, or rock/paper/scissors, with the class webcam.</p><ul><li>Bad training examples → silly mistakes</li><li>Lesson: AI learns from data (Capability 1)</li></ul><label><input type="checkbox" class="demo-check"> Model trained live in class</label></div>
+      <div class="step"><span class="time">55–60 min</span><h3>Private AI + safety pledge</h3><p>Run LM Studio/Ollama offline on the lab PC. Close with the safety rules below.</p><ul><li>No names/photos/private data in cloud AI</li><li>Always verify important answers</li></ul><label><input type="checkbox" class="demo-check"> Safety rules recited/discussed</label></div>
+      <div class="step"><span class="time">Homework</span><h3>Differentiation worksheet</h3><p>Students fill one row of the matrix from memory, then verify it online.</p><ul><li>Best tool for 3 imaginary jobs</li><li>Bring one hallucination they caught</li></ul><label><input type="checkbox" class="demo-check"> Worksheet explained</label></div>
+    </div>
+
+    <h3 style="color:var(--navy);margin:30px 0 12px;font-size:20px">Prompt bank — copy/paste for every demo</h3>
+    <div style="overflow-x:auto">
+    <table class="promptbank">
+      <tr><th style="min-width:280px">Prompt</th><th>Compare in</th><th>What students should notice</th></tr>
+      <tr><td>A. "Explain photosynthesis in 80 words for a Class 7 student. Use one everyday analogy."</td><td class="tools">ChatGPT · Claude · DeepSeek</td><td>Length, clarity, analogy quality, tone</td></tr>
+      <tr><td>B. "Is homework useful for young children? Answer only from research papers and cite them."</td><td class="tools">Consensus · Elicit · Perplexity</td><td>Paper-only vs whole-web answers; open one citation</td></tr>
+      <tr><td>C. "Make a 5-slide outline on the water cycle with speaker notes."</td><td class="tools">Gamma · Canva · SlidesAI</td><td>Design speed vs control; export and watermark</td></tr>
+      <tr><td>D. "Poster text exactly: SAVE WATER. Blue droplet character, school notice board style."</td><td class="tools">Leonardo · Firefly · Bing</td><td>Text spelling, style, watermark, commercial rights</td></tr>
+      <tr><td>E. (30-second voice note) "Summarise my recording and make subtitles."</td><td class="tools">TurboScribe · Otter · Whisper</td><td>Accuracy, speaker labels, export formats</td></tr>
+      <tr><td>F. "Turn my 2-page chapter PDF into a revision podcast script."</td><td class="tools">Gemini Notebook · NoteGPT</td><td>Only NotebookLM stays inside your source</td></tr>
+      <tr><td>G. "New library book arrives in a Google Sheet → send WhatsApp-style summary to teachers."</td><td class="tools">Make · n8n</td><td>Triggers, steps, credits — automation vs chat</td></tr>
+    </table>
+    </div>
+
+    <div class="prep-grid">
+      <div class="prep"><h3>Before class — teacher prep (15 min)</h3><ul>
+        <li>Create teacher accounts: ChatGPT, Claude, Gemini, Gamma, Canva (students watch on projector).</li><li>Prepare a dummy 2-page PDF (no student data), a 30-second voice note, and test the webcam.</li><li>Pre-open tabs: Teachable Machine train page, NotebookLM, Gamma. Bookmarks = this page.</li><li>Install LM Studio or Ollama on one lab PC and download one small model (Qwen 3.5 9B or Gemma 4 E4B).</li><li>Check free credits before the demo day — Gamma/Runway credits do not refresh.</li></ul></div>
+      <div class="prep"><h3>Student hands-on set (no account / low friction)</h3><ul>
+        <li><b>Duck.ai</b> — chat with no sign-up.</li><li><b>Teachable Machine</b> — train in browser, nothing leaves the device.</li><li><b>TurboScribe free</b> — 3 files/day, no account for the demo.</li><li><b>Perplexity</b> — basic search works before sign-in.</li><li><b>Local LM Studio/Ollama</b> on lab PCs — unlimited, offline.</li></ul></div>
+      <div class="prep"><h3>Projector demo set (teacher account)</h3><ul>
+        <li>ChatGPT + DeepSeek + Claude (bake-off).</li><li>Perplexity + Consensus (sources).</li><li>Gemini Notebook (podcast) + Gamma (slides).</li><li>Leonardo + Firefly (images) + Kling (video).</li><li>Make (automation) — show a pre-built scenario, don't build from zero live.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ===================== 12 SAFETY ===================== -->
+  <section class="block" id="safety">
+    <div class="sec-head"><div class="sec-num">12</div><div>
+      <h2>School safety &amp; honesty rules</h2>
+      <p>Read these aloud before students touch any tool. Account age rules vary by country and school policy — use teacher accounts for projector demos.</p>
+    </div></div>
+    <div class="safety-grid">
+      <div class="safety"><h3>1. Privacy first</h3><ul>
+        <li>Never type student names, photos, addresses, marks or health info into cloud AI.</li><li>DeepSeek/China-based chats and Meta AI may use data for training/ads.</li><li>Arena chats may be published — treat it as a public notice board.</li><li>For private text use the local lab PC (Ollama/LM Studio).</li></ul></div>
+      <div class="safety"><h3>2. Verify everything</h3><ul>
+        <li>Open at least one citation per research answer.</li><li>AI can invent facts, dates and references ("hallucination").</li><li>For homework: AI explains and quizzes; the student still writes the answer.</li><li>Local small models know less — give them the document to read.</li></ul></div>
+      <div class="safety"><h3>3. Free ≠ free for money</h3><ul>
+        <li>Most free image/video/music plans: watermark + personal use only.</li><li>Leonardo/Ideogram free creations can be public.</li><li>Suno free songs: no commercial rights.</li><li>Check the pricing/licence page before any school event upload.</li></ul></div>
+      <div class="safety"><h3>4. Accounts &amp; fairness</h3><ul>
+        <li>Many tools are 13+/18+ — follow your school policy and law.</li><li>Prefer no-account tools (Duck.ai, Teachable Machine) for young students.</li><li>Share one teacher API key only on the projector, never write it on worksheets.</li><li>Some free tiers (Gamma 400 credits, Runway 125) never refill — plan the demo term-wise.</li></ul></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><b>Free AI Tools for Schools — Training Page</b> · Built for teachers to project, print and reuse. All "Try Live" buttons go to the official tool sites.</p>
+    <p>Free limits checked against official pricing/help pages in <b>December 2026</b> and change often — open each tool's pricing page before a demo. Narrow AI today: every tool above does specific jobs; none is AGI. Prefer the smallest tool that fits the job: <b>consult for answers, papers for evidence, NotebookLM for your files, Teachable Machine for training, Make/n8n for doing, local models for privacy.</b></p>
+    <p><a href="#top">Back to top ↑</a> · <a href="#matrix">Comparison worksheet ↑</a> · <a href="#demo-plan">60-minute plan ↑</a></p>
+  </div>
+</footer>
+
+<script>
+/* ================= TOOL DATA (edit here to add/remove tools) ================= */
+var LOGO={"gemini.google.com": "https://cdn.simpleicons.org/googlegemini", "claude.ai": "https://cdn.simpleicons.org/claude", "chat.deepseek.com": "https://cdn.simpleicons.org/deepseek", "deepseek.com": "https://cdn.simpleicons.org/deepseek", "perplexity.ai": "https://cdn.simpleicons.org/perplexity", "chat.mistral.ai": "https://cdn.simpleicons.org/mistralai", "duck.ai": "https://cdn.simpleicons.org/duckduckgo", "chat.qwen.ai": "https://cdn.simpleicons.org/qwen", "kimi.com": "https://cdn.simpleicons.org/kimi", "semanticscholar.org": "https://cdn.simpleicons.org/semanticscholar", "elevenlabs.io": "https://cdn.simpleicons.org/elevenlabs", "github.com": "https://cdn.simpleicons.org/github", "wolframalpha.com": "https://cdn.simpleicons.org/wolfram", "quizlet.com": "https://cdn.simpleicons.org/quizlet", "apps.ankiweb.net": "https://cdn.simpleicons.org/anki", "obsidian.md": "https://cdn.simpleicons.org/obsidian", "notion.com": "https://cdn.simpleicons.org/notion", "duolingo.com": "https://cdn.simpleicons.org/duolingo", "grammarly.com": "https://cdn.simpleicons.org/grammarly", "suno.com": "https://cdn.simpleicons.org/suno", "aistudio.google.com": "https://cdn.simpleicons.org/google", "make.com": "https://cdn.simpleicons.org/make", "zapier.com": "https://cdn.simpleicons.org/zapier", "n8n.io": "https://cdn.simpleicons.org/n8n", "replit.com": "https://cdn.simpleicons.org/replit", "ollama.com": "https://cdn.simpleicons.org/ollama", "roboflow.com": "https://cdn.simpleicons.org/roboflow", "knime.com": "https://cdn.simpleicons.org/knime", "orangedatamining.com": "https://cdn.simpleicons.org/orange", "lmstudio.ai": "https://cdn.simpleicons.org/lmstudio", "huggingface.co": "https://cdn.simpleicons.org/huggingface", "chatgpt.com": "https://cdn.jsdelivr.net/npm/simple-icons/icons/openai.svg", "copilot.microsoft.com": "https://cdn.jsdelivr.net/npm/simple-icons/icons/microsoft.svg", "notebooklm.google.com": "https://cdn.jsdelivr.net/npm/simple-icons/icons/notebooklm.svg", "canva.com": "https://cdn.jsdelivr.net/npm/simple-icons/icons/canva.svg", "bing.com": "https://cdn.jsdelivr.net/npm/simple-icons/icons/microsoftbing.svg", "adobe.com": "https://cdn.jsdelivr.net/npm/simple-icons/icons/adobe.svg", "dify.ai": "https://cdn.jsdelivr.net/npm/simple-icons/icons/dify.svg"};
+function logoSrc(d){d=(d||"").replace(/^www\./,"").toLowerCase();return LOGO[d]||("https://www.google.com/s2/favicons?domain="+d+"&sz=128");}
+var TOOLS = [
+/* ---- CHAT ---- */
+{n:"ChatGPT Free",o:"OpenAI · chatgpt.com",i:"GPT",cat:"chat",badge:"Free tier",bc:"b-free",acc:"freetier",d:"Everyday assistant for doubts, writing, homework help and quick images. Easiest starting point for students.",caps:["Reasoning","Writing","Web search","Images","File upload"],best:"General questions, explanations, first drafts",limit:"Text chat near-unlimited; uploads, images, voice and deep research capped. Ads may appear.",demo:"Prompt A bake-off: 80-word photosynthesis explanation. Vote on clarity vs Claude/DeepSeek.",u:"https://chatgpt.com/",ul:"Try ChatGPT free"},
+{n:"Google Gemini",o:"Google · gemini.google.com",i:"Gem",cat:"chat",badge:"Free tier",bc:"b-free",acc:"freetier",d:"Google's assistant with image generation, Deep Research, voice (Gemini Live) and tight integration with Google apps.",caps:["Reasoning","Images","Deep Research","Voice","Google apps"],best:"Google-ecosystem schools, image + research in one",limit:"Compute limits refresh every 5 hours up to a weekly cap; flagship models and video are paid.",demo:"Ask for a labelled diagram explanation + generate one image. Compare with Bing/Leonardo.",u:"https://gemini.google.com/",ul:"Try Gemini free"},
+{n:"Claude Free",o:"Anthropic · claude.ai",i:"Cl",cat:"chat",badge:"Free tier",bc:"b-free",acc:"freetier",d:"Best free long-form writer. Polished essays, document editing, Projects and Artifacts on the free plan.",caps:["Writing","Reasoning","Projects","Artifacts","Files"],best:"Essays, editing, long-document questions",limit:"Usage window resets every 5 hours + weekly cap; no image generation; Opus/Research paid.",demo:"Same Prompt A as ChatGPT — students mark tone and structure, then find when Claude hits its limit.",u:"https://claude.ai/",ul:"Try Claude free"},
+{n:"DeepSeek",o:"DeepSeek · chat.deepseek.com",i:"DS",cat:"chat",badge:"Free · no paid plan",bc:"b-free",acc:"freetier",d:"Strong reasoning/coding chatbot. The web/app chat is free with no published message cap and no consumer subscription to upsell.",caps:["Reasoning","Coding","Maths","Web search","DeepThink"],best:"Hard reasoning, maths steps, code — at zero cost",limit:"No published cap. Privacy: data processed/stored in China and used for training — never for private text.",demo:"A multi-step maths problem: compare step-by-step working with ChatGPT Think mode.",u:"https://chat.deepseek.com/",ul:"Try DeepSeek free"},
+{n:"Microsoft Copilot",o:"Microsoft · copilot.microsoft.com",i:"Co",cat:"chat",badge:"Free tier",bc:"b-free",acc:"freetier",d:"Free signed-in assistant inside Edge/Windows with web search and image creation. Natural choice for Microsoft schools.",caps:["Web search","Images","Reasoning","Office help"],best:"Windows/Office classrooms, quick searched answers",limit:"Free use subject to capacity and limits; deeper Copilot in Word/Excel needs Microsoft 365.",demo:"Live web question in Edge sidebar vs Perplexity — which shows sources better?",u:"https://copilot.microsoft.com/",ul:"Try Copilot free"},
+{n:"Perplexity Free",o:"Perplexity · perplexity.ai",i:"Pp",cat:"chat",badge:"Free tier",bc:"b-free",acc:"freetier noaccount",d:"Answer engine for the live web: every answer carries citations. The place to teach 'check the source'.",caps:["Web research","Citations","News","File upload (limited)"],best:"Current-events questions, sourced homework research",limit:"Basic searches generous (works signed-out); only a few Pro searches/day and 1 deep Research/month.",demo:"Prompt B variant today: 'latest ISRO launch' — open 2 citations and verify dates live.",u:"https://www.perplexity.ai/",ul:"Try Perplexity free"},
+{n:"Mistral Le Chat / Vibe",o:"Mistral AI · chat.mistral.ai",i:"Mi",cat:"chat",badge:"Free tier",bc:"b-free",acc:"freetier",d:"European assistant with web search, basic image generation/editing and coding sessions on the free plan.",caps:["Reasoning","Web search","Images (basic)","Coding"],best:"Alternative voice in the bake-off; EU-multilingual classes",limit:"Limited messages and web searches; higher limits and deep research need Pro.",demo:"Add Mistral as the 4th bake-off voice for Prompt A — students rank 4 styles.",u:"https://chat.mistral.ai/",ul:"Try Mistral free"},
+{n:"Duck.ai",o:"DuckDuckGo · duck.ai",i:"Dk",cat:"chat",badge:"No account",bc:"b-noacc",acc:"noaccount freetier",d:"Free, anonymised access to several models (OpenAI, Anthropic, Mistral and open models) with no sign-up and no training on chats.",caps:["Several models","Privacy","No account","Images","Files"],best:"Young students / first hands-on chat without accounts",limit:"Daily limit varies by model; bigger models spend it faster; no cross-device history.",demo:"Every student asks the same doubt on their own device — no accounts, no personal data.",u:"https://duck.ai/",ul:"Open Duck.ai"},
+{n:"Qwen Chat",o:"Alibaba · chat.qwen.ai",i:"Qw",cat:"chat",badge:"Free tier",bc:"b-free",acc:"freetier",d:"Alibaba's free chatbot — strong multilingual, coding and long-document performance, with the same open Qwen models students can later run locally.",caps:["Reasoning","Coding","Multilingual","Long documents"],best:"Coding help and Asian-language questions; bridge to local Ollama",limit:"Free web chat with usage limits. China-based provider — teach the privacy caveat.",demo:"Same coding bug in Qwen vs DeepSeek; then run a small Qwen locally in LM Studio.",u:"https://chat.qwen.ai/",ul:"Try Qwen Chat"},
+{n:"Kimi",o:"Moonshot AI · kimi.com",i:"Ki",cat:"chat",badge:"Free tier",bc:"b-free",acc:"freetier",d:"Moonshot's free assistant, known for long-context document chat and agent-style research tasks.",caps:["Long context","Documents","Research","Reasoning"],best:"Very long notes/chapters in one conversation",limit:"Free chat with limits. China-based provider — same privacy teaching point as DeepSeek.",demo:"Paste a long school chapter and ask 5 questions only it can answer from the text.",u:"https://www.kimi.com/",ul:"Try Kimi free"},
+
+/* ---- RESEARCH ---- */
+{n:"Elicit",o:"Elicit · elicit.com",i:"El",cat:"research",badge:"Free Basic",bc:"b-free",acc:"freetier",d:"Searches 138M+ papers and clinical trials, summarises, and extracts the same fields from many papers into a table.",caps:["Paper search","Extraction tables","Summaries","Zotero import"],best:"Literature reviews and science-fair projects",limit:"Free search/summaries/chat; Research Agent & Reports limited; systematic-review workflow paid.",demo:"Prompt B: build a 5-paper table (method, finding, limitation) for one question.",u:"https://elicit.com/",ul:"Try Elicit free"},
+{n:"SciSpace",o:"SciSpace · scispace.com",i:"Sc",cat:"research",badge:"Free access*",bc:"b-free",acc:"freetier",d:"Reading companion for hard PDFs: explain this paragraph, chat with the paper, extract data, plus a literature-review workspace.",caps:["Chat with PDF","Explain","Extract data","AI Writer"],best:"Understanding one difficult research PDF line by line",limit:"*Free allowances/credits change by region — check the live pricing page before class.",demo:"Upload one teacher-made PDF page; ask 'explain like I'm 15' and compare with NotebookLM.",u:"https://www.scispace.com/",ul:"Try SciSpace"},
+{n:"Consensus",o:"Consensus · consensus.app",i:"Co",cat:"research",badge:"Free tier",bc:"b-free",acc:"freetier",d:"Answers questions only from peer-reviewed papers, with a Consensus Meter showing how evidence leans yes/no.",caps:["Evidence answers","Consensus Meter","Deep Review","Citations"],best:"'What does the research say?' in one line",limit:"Basic search free; 10 Pro messages and up to 3 Deep reviews per month. School-email discounts exist.",demo:"Prompt B live: watch the meter, then open the highlighted sentence inside a paper.",u:"https://consensus.app/",ul:"Try Consensus free",gem:1},
+{n:"Semantic Scholar",o:"Ai2 (non-profit) · semanticscholar.org",i:"SS",cat:"research",badge:"100% free",bc:"b-free",acc:"freetier noaccount",d:"Free academic search over 240M+ papers with one-line TLDR summaries and citation graphs. No paid tier at all.",caps:["Paper search","TLDR summaries","Citation graph","Free API"],best:"The honest free starting point for any paper hunt",limit:"Fully free. No multi-paper extraction tables like Elicit — screening stays with the student.",demo:"Find 3 papers on one topic in 3 minutes; read only the TLDRs, then rank relevance.",u:"https://www.semanticscholar.org/",ul:"Search papers free"},
+{n:"ResearchRabbit",o:"ResearchRabbit · researchrabbit.ai",i:"RR",cat:"research",badge:"Free forever*",bc:"b-free",acc:"freetier",d:"Give it seed papers and it maps related work forward/backward in time — papers keyword search misses.",caps:["Citation map","Collections","Similar papers","Zotero sync (paid+)"],best:"Exploring a new topic from 3 known papers",limit:"*Free plan: unlimited searches/collections, up to 50 seed papers. RR+ adds filters/alerts.",demo:"Seed with one class textbook reference; students explore the map for 5 minutes.",u:"https://www.researchrabbit.ai/",ul:"Open ResearchRabbit",gem:1},
+{n:"Scite",o:"Scite · scite.ai",i:"St",cat:"research",badge:"Trial only",bc:"b-trial",acc:"trial",d:"Smart Citations classify every later citation as supporting, contrasting or merely mentioning a paper.",caps:["Citation context","Credibility check","Collections"],best:"Checking whether a famous result is actually trusted",limit:"NOT permanently free — 7-day trial only. Show on projector during a trial week; do not assign as homework.",demo:"Take one viral study claim; let Scite show supporting vs contrasting citations.",u:"https://scite.ai/",ul:"Scite (trial)"},
+
+/* ---- STUDY / PODCAST / SPEECH ---- */
+{n:"Gemini Notebook (NotebookLM)",o:"Google · notebooklm.google.com",i:"NB",cat:"study",badge:"Free tier",bc:"b-free",acc:"freetier",d:"Upload your own PDFs, Docs, slides or videos (up to 50 sources/notebook) and chat only with them — plus a two-host podcast Audio Overview.",caps:["Your sources only","Citations","Audio Overview podcast","Mind map / reports"],best:"Revision from a chapter; podcast from notes",limit:"Voices are fixed, script cannot be edited line-by-line, no podcast RSS feed. Free usage limits apply.",demo:"Upload the dummy chapter → play 60s of Audio Overview → ask a question it can only answer from the file.",u:"https://notebooklm.google.com/",ul:"Open Gemini Notebook"},
+{n:"NoteGPT",o:"NoteGPT · notegpt.io",i:"NG",cat:"study",badge:"Free access",bc:"b-free",acc:"freetier",d:"Turns PDF/article/YouTube/text into summaries, mind maps and short multi-voice podcasts — a fast budget NotebookLM-style tool.",caps:["PDF to podcast","YouTube summary","Mind map","Multi-voice audio"],best:"Quick 3–5 minute audio digests from links",limit:"Free access with limits on length/quality; MP3 download on paid tiers.",demo:"Paste one education article URL; generate a 3-minute podcast and a mind map.",u:"https://notegpt.io/",ul:"Try NoteGPT"},
+{n:"ElevenLabs",o:"ElevenLabs · elevenlabs.io",i:"11",cat:"study",badge:"Free credits",bc:"b-free",acc:"freetier freeapi",d:"Most natural text-to-speech voices, dubbing, sound effects and music. Best when the teacher wants script control and voice choice.",caps:["Text-to-speech","Voice cloning (Starter+)","Dubbing","Music"],best:"Narrating a student video; editable podcast voices",limit:"10,000 credits/month ≈ 10 minutes of speech (music shares the pool); personal use only on free.",demo:"Type the same 4 lines in 3 voices; class votes — then compare effort vs NotebookLM podcast.",u:"https://elevenlabs.io/",ul:"Try ElevenLabs free"},
+{n:"TurboScribe",o:"TurboScribe · turboscribe.ai",i:"TS",cat:"study",badge:"No account",bc:"b-noacc",acc:"noaccount freetier",d:"Browser transcription to text/DOCX/PDF/SRT subtitles with speaker labels — no sign-up needed for the demo.",caps:["Speech-to-text","Subtitles (SRT)","Speaker labels","Many languages"],best:"Transcribe a student speech, interview or lecture clip",limit:"Free: 3 files/day up to 30 minutes each, slower queue. Exports included.",demo:"Upload the 30-second teacher voice note (Prompt E); fix errors together.",u:"https://turboscribe.ai/",ul:"Transcribe free"},
+{n:"Otter.ai",o:"Otter · otter.ai",i:"Ot",cat:"study",badge:"Free Basic",bc:"b-free",acc:"freetier",d:"Live meeting/lecture transcription and notes that joins Zoom/Teams/Meet calls and identifies speakers.",caps:["Live transcription","Meeting notes","Speaker ID","Summaries"],best:"Live class-lecture notes (short sessions)",limit:"300 min/month but only first 30 min of each conversation visible; just 3 file imports for life.",demo:"Record 2 minutes of class discussion live; read the auto-notes together.",u:"https://otter.ai/",ul:"Try Otter free"},
+{n:"OpenAI Whisper",o:"OpenAI (open source) · github.com/openai/whisper",i:"Wh",cat:"study",badge:"Local free",bc:"b-local",acc:"local noaccount freetier",d:"The free open-source speech-to-text engine behind many tools. Run locally: unlimited, private, no uploads.",caps:["Offline transcription","Subtitles","Many languages","Private"],best:"Lab-PC transcription where privacy/no Wi-Fi matters",limit:"Free forever on your own hardware; installation is a teacher/IT task, not student-first.",demo:"Teacher runs Whisper on the same voice note offline; compare speed/accuracy vs TurboScribe.",u:"https://github.com/openai/whisper",ul:"Whisper on GitHub"},
+
+/* ---- STUDY ADDITIONS: learn, revise, write ---- */
+{n:"Wolfram Alpha",o:"Wolfram · wolframalpha.com",i:"WA",cat:"study",badge:"Free Basic",bc:"b-free",acc:"freetier",d:"Not a chatbot: a computational knowledge engine that computes exact maths/science answers, plots graphs, balances equations and converts units.",caps:["Maths solver","Graphs","Science/chem","Step-by-step (Pro)"],best:"Checking a calculation, graph or science fact instantly",limit:"Basic is free with sign-in for answers and visuals. Step-by-step solutions, file upload and extra compute time are Pro.",demo:"Solve x^2+4x+6=0 and plot it here vs ChatGPT's method — teach exact computation vs chatting.",u:"https://www.wolframalpha.com/",ul:"Try Wolfram free"},
+{n:"Quizlet",o:"Quizlet Inc · quizlet.com",i:"Ql",cat:"study",badge:"Free tier",bc:"b-free",acc:"freetier",d:"Flashcards plus AI study tools: turn notes/slides into flashcards, study guides and practice tests; Learn, Test and Match modes for active recall.",caps:["AI flashcards","Practice tests","Learn mode","Games"],best:"Quick revision sets for vocabulary and facts",limit:"Free accounts: create/flip/share sets with ads; Learn rounds per set and practice tests are capped. Advanced AI/study guides are Plus.",demo:"Upload dummy notes → AI flashcards → students play Match, then fix 3 wrong AI cards together.",u:"https://quizlet.com/ai",ul:"Try Quizlet AI"},
+{n:"Anki (+ AI-generated cards)",o:"Anki Project · apps.ankiweb.net",i:"An",cat:"study",badge:"Desktop free",bc:"b-local",acc:"local freetier noaccount",d:"Spaced-repetition flashcards you own. Workflow: use Copilot/Gemini/Claude to draft cards, check them, import into Anki, and let FSRS/SM-2 schedule reviews.",caps:["Spaced repetition","Your own decks","Import AI cards","Free sync"],best:"Long-term memorisation: languages, formulas, VTU/IELTS subjects",limit:"Desktop (Win/Mac/Linux), Android (AnkiDroid) and AnkiWeb are free. Official iOS AnkiMobile is a one-time paid app (~US$24.99). Interface needs setup effort.",demo:"LLM drafts 10 cards from a paragraph → import → class reviews due cards. Explain why scheduling beats re-reading.",u:"https://apps.ankiweb.net/",ul:"Download Anki free"},
+{n:"Obsidian",o:"Obsidian · obsidian.md",i:"Ob",cat:"study",badge:"100% free app",bc:"b-local",acc:"local freetier noaccount",d:"Local Markdown notes stored as files you own, with links, backlinks, graph view and Canvas. Community plugins can add AI (often bring your own API key).",caps:["Local notes (files)","Links & graph","Plugins","No sign-up"],best:"Student second brain: connected subject notes and project vaults",limit:"App is free without limits for any use, no account. Sync and Publish add-ons are paid; AI plugins may need your own API key.",demo:"Build 5 linked notes on the water cycle and open the graph; then open the same folder in AnythingLLM.",u:"https://obsidian.md/",ul:"Get Obsidian free"},
+{n:"Notion Free",o:"Notion · notion.com",i:"No",cat:"study",badge:"Free plan",bc:"b-free",acc:"freetier",d:"Workspace of pages, databases, calendar and forms for subjects/projects. Notion AI on Free/Plus is only a limited trial; full AI credits are Business/Enterprise.",caps:["Pages & databases","Projects/calendar","Forms","AI trial only"],best:"Organised study dashboards and group project hubs",limit:"Free for individuals with limits (storage/blocks vary). Eligible students/educators can get Plus free with school email, but AI usage there is still a limited trial - check live.",demo:"Build a dummy subject dashboard (subjects, due dates, links); compare privacy with Obsidian local files.",u:"https://www.notion.com/",ul:"Try Notion free"},
+{n:"Duolingo",o:"Duolingo · duolingo.com",i:"Du",cat:"study",badge:"Free courses",bc:"b-free",acc:"freetier",d:"Gamified language courses (40+ languages, plus maths/music): same lesson content for everyone, streaks and leagues keep the habit.",caps:["Language courses","Gamified lessons","Speaking/listening","Streaks"],best:"Daily 5-minute language habit; beginner vocabulary",limit:"Courses are free with ads. Hearts/Energy limits pause you after mistakes/a daily charge (varies by platform). Super removes limits; AI roleplay is paid-tier.",demo:"5-minute projector unit: class shouts answers, then discuss Duolingo vs Quizlet vs Anki for memorisation.",u:"https://www.duolingo.com/",ul:"Start learning free"},
+{n:"Grammarly Free",o:"Grammarly · grammarly.com",i:"Gr",cat:"study",badge:"Free plan",bc:"b-free",acc:"freetier",d:"Writing assistant inside browser/docs: spelling and grammar checks, tone view, and 100 generative AI prompts per month for drafts and emails.",caps:["Grammar checks","Tone view","100 AI prompts/mo","Browser extension"],best:"Checking student/teacher writing before submitting or sending",limit:"Free includes basic checks + 100 AI prompts/month. Full-sentence rewrites, tone adjustment and plagiarism/AI detection are Pro.",demo:"Paste a paragraph with deliberate errors; students accept/reject suggestions and defend their own voice.",u:"https://www.grammarly.com/",ul:"Try Grammarly free"},
+/* ---- SLIDES ---- */
+{n:"Gamma",o:"Gamma · gamma.app",i:"Ga",cat:"slides",badge:"Free credits",bc:"b-free",acc:"freetier",d:"Prompt, outline or file → designed, editable deck/doc/webpage in minutes, with free PPTX/PDF/Google Slides export.",caps:["Prompt-to-deck","Docs & pages","PPTX/PDF export","Layouts + images"],best:"Fastest first-draft deck for a project",limit:"400 one-time credits (never refresh), max 10 cards/prompt, 'Made with Gamma' badge on free exports.",demo:"Prompt C live with a timer: topic → 5 slides. Then export to PowerPoint and inspect fidelity.",u:"https://gamma.app/",ul:"Try Gamma free"},
+{n:"Canva",o:"Canva · canva.com",i:"Ca",cat:"slides",badge:"Free tier",bc:"b-free",acc:"freetier",d:"Design suite with huge templates for slides, posters, social posts and video — students keep full design control.",caps:["Templates","Magic Design","Poster/video","Brand kit (limited)"],best:"Designed posters and decks that match school branding",limit:"Free plan has limited monthly Premium AI uses; premium templates/elements are paid.",demo:"Same content as Gamma deck, rebuilt in Canva — compare speed vs design control (Prompt C).",u:"https://www.canva.com/",ul:"Open Canva free"},
+{n:"Napkin AI",o:"Napkin AI · napkin.ai",i:"Na",cat:"slides",badge:"Free weekly",bc:"b-free",acc:"freetier",d:"Paste a paragraph and get editable diagrams, flows and charts — fixes 'wall of text' slides. Slides feature in beta.",caps:["Text → diagrams","Charts/flows","Slides (beta)","Editable visuals"],best:"Process/science diagrams inside any deck",limit:"500 credits/week on free; PNG/PDF export with Napkin branding (PPT/SVG on paid).",demo:"Paste the water-cycle paragraph; let students pick/edit 3 diagram styles for their slides.",u:"https://www.napkin.ai/",ul:"Try Napkin free"},
+{n:"SlidesAI",o:"SlidesAI · slidesai.io",i:"Sl",cat:"slides",badge:"Free monthly",bc:"b-free",acc:"freetier",d:"Topic or notes → presentation inside Google Slides/Google Workspace, the natural fit for Google-using schools.",caps:["Google Slides native","Topic-to-deck","Notes-to-deck"],best:"Schools already living in Google Slides",limit:"About 200 credits/month (≈ one 10-slide deck); PDF/Word upload features may be paid.",demo:"Topic → deck directly in Google Slides; edit one slide together in class.",u:"https://www.slidesai.io/",ul:"Try SlidesAI free"},
+{n:"Pitch",o:"Pitch · pitch.com",i:"Pi",cat:"slides",badge:"Free credits",bc:"b-free",acc:"freetier",d:"Polished, collaborative decks shared by link, with custom templates and unlimited free presentations to view/edit.",caps:["Team decks","Templates","Share by link","Brand consistency"],best:"Sharing a polished deck link instead of a file",limit:"500 one-time AI credits; PowerPoint export is a paid feature — share via Pitch link on free.",demo:"Build the Prompt C deck in Pitch; compare the shared-link look vs Gamma export.",u:"https://pitch.com/",ul:"Try Pitch free"},
+
+/* ---- SLIDES ADDITIONS: mind maps ---- */
+{n:"GitMind",o:"GitMind · gitmind.com",i:"Gm",cat:"slides",badge:"Free Basic",bc:"b-free",acc:"freetier trial",d:"Mind maps and flowcharts by hand or generated/summarised by AI from prompt, text, PDF, webpage, audio or video, with outline view.",caps:["Mind maps","AI summarise","Outline view","Image export"],best:"Quick study map from one chapter or video",limit:"Free is capped (files/nodes and AI credits/trials; counts vary by region - check your account). PDF/HD export is paid. Official FAQ lists 3 files / 60 nodes on free.",demo:"Turn the same 1-page notes into a GitMind map in 2 minutes and compare branches with a Napkin diagram.",u:"https://gitmind.com/",ul:"Try GitMind free"},
+{n:"Mapify",o:"Mapify by Xmind team · mapify.so",i:"Ma",cat:"slides",badge:"30 credits once",bc:"b-trial",acc:"trial freetier",d:"AI summariser that turns PDFs/docs, YouTube, webpages and audio into mind maps, then can present them as slides (paid features).",caps:["PDF/YouTube → map","Audio maps","Present as slides","Chat with files (Pro)"],best:"One lecture video/PDF → revision map for a class demo",limit:"Free is a one-time trial: 30 AI credits (listed up to 5 PDFs/docs + 5 YouTube videos), no monthly refill. Editing/export/slides limited on free - regular use is paid.",demo:"Spend a few credits on ONE short dummy PDF/YouTube link; show the credits used, then stop - do not burn a class account.",u:"https://mapify.so/",ul:"Try Mapify trial"},
+/* ---- MEDIA ---- */
+{n:"Leonardo AI",o:"Leonardo · leonardo.ai",i:"Le",cat:"media",badge:"Free daily",bc:"b-free",acc:"freetier",d:"Image generation with many art styles (game/fantasy/concepts) and image-to-video, 150 fast tokens refreshing daily.",caps:["Images","Style presets","Image-to-video","Game assets"],best:"Character/concept art and poster experiments",limit:"Free creations are public; Auto model only; commercial licence allowed but Leonardo keeps broad rights.",demo:"Prompt D poster in Leonardo vs Firefly/Bing — check text spelling and licensing note.",u:"https://leonardo.ai/",ul:"Try Leonardo free"},
+{n:"Adobe Firefly",o:"Adobe · adobe.com",i:"Fi",cat:"media",badge:"Free limited",bc:"b-free",acc:"freetier",d:"Adobe's image/video generator trained on licensed content — the commercial-safe choice for school publications.",caps:["Images (commercial-safe)","Video","Text effects","Generative fill"],best:"Posters for the school magazine/website",limit:"Limited free generations (varies); partner models consume more credits than Firefly's own.",demo:"Same Prompt D in Firefly: teach 'why a school magazine should prefer this licence'.",u:"https://www.adobe.com/products/firefly.html",ul:"Try Firefly free"},
+{n:"Bing Image Creator",o:"Microsoft · bing.com/images/create",i:"Bi",cat:"media",badge:"Free tier",bc:"b-free",acc:"freetier",d:"Fast free image generation in the browser (Microsoft account) — the quickest poster draft for a class vote.",caps:["Fast images","Poster prompts","Browser only"],best:"30-second poster drafts and prompt practice",limit:"Reported ≈15 fast creations/day (then slower queue); check current Microsoft allowance.",demo:"Prompt D race: who gets correct 'SAVE WATER' text first across Leonardo/Firefly/Bing?",u:"https://www.bing.com/images/create",ul:"Create images free"},
+{n:"Kling AI",o:"Kling · klingai.com",i:"Kl",cat:"media",badge:"Login credits",bc:"b-free",acc:"freetier",d:"Text/image-to-video with realistic camera and object motion — animate the class poster or science diagram.",caps:["Text-to-video","Image-to-video","Camera motion"],best:"Turning a still science image into motion",limit:"Basic free credits via daily login/promotions; watermarked, personal use — official allowance changes.",demo:"Animate the winning poster image; discuss watermark + personal-use rule.",u:"https://klingai.com/",ul:"Try Kling free"},
+{n:"Suno",o:"Suno · suno.com",i:"Su",cat:"media",badge:"Free daily",bc:"b-free",acc:"freetier",d:"Type a topic/lyrics and get a full sung song (vocals + instruments) — music composition from one prompt.",caps:["Song with vocals","Lyrics-to-music","Instrumental","Styles"],best:"Class song/poem set to music; music appreciation demo",limit:"50 credits/day ≈ 10 songs on free model; personal use only, downloads tightly limited.",demo:"Turn a class poem into a 30-second sung hook; play and critique style words in the prompt.",u:"https://suno.com/",ul:"Make a song free"},
+{n:"HeyGen",o:"HeyGen · heygen.com",i:"He",cat:"media",badge:"Free videos/mo",bc:"b-free",acc:"freetier",d:"Talking-avatar presenter videos from text — script in, presenter video out, in many languages.",caps:["Avatar presenter","Text-to-video","Many languages","Lip-sync"],best:"News/science presenter segment by students",limit:"Free plan ≈3 watermarked videos/month in the main app; longer/custom avatar is paid.",demo:"One student writes a 4-line science bulletin; HeyGen presents it. Compare with ElevenLabs voice-only.",u:"https://www.heygen.com/",ul:"Try HeyGen free"},
+
+/* ---- MEDIA ADDITIONS ---- */
+{n:"Ideogram",o:"Ideogram · ideogram.ai",i:"Id",cat:"media",badge:"New acct: 0 credits",bc:"b-trial",acc:"trial",d:"Excellent text-in-image and poster/design generation. Important 2026 change: brand-new accounts without a creator badge start with zero free credits.",caps:["Posters with text","Logos/design","Image models","Video (paid credits)"],best:"Teacher-prepared comparison examples for text spelling in images",limit:"Do NOT promise free generation to a new school account. Older eligible accounts (before 26 Nov 2026) keep 30 credits/week; new accounts buy credits from $10 or a plan.",demo:"Show teacher-prepared Ideogram examples vs Leonardo/Firefly/Bing live results; students judge spelling and layout.",u:"https://ideogram.ai/",ul:"Open Ideogram"},
+{n:"CapCut",o:"CapCut · capcut.com",i:"Cc",cat:"media",badge:"Free basics",bc:"b-free",acc:"freetier",d:"Free video editor for web/desktop/mobile: templates, trimming, captions basics and effects for student video lessons and science explainers.",caps:["Video editor","Templates","Captions","Effects"],best:"Student video lessons, lab demos and report reels",limit:"Free plan covers basic editing/templates. Premium templates and advanced AI features/credits are Pro - test the exact feature and export in your account before assigning homework.",demo:"Edit a 30-second dummy science clip: cut, caption, add title, export. Discuss watermark/licence shown in-app.",u:"https://www.capcut.com/",ul:"Open CapCut free"},
+/* ---- ML ---- */
+{n:"Teachable Machine",o:"Google · teachablemachine.withgoogle.com",i:"TM",cat:"ml",badge:"100% free",bc:"b-free",acc:"noaccount freetier local",d:"Train image, sound or pose classifiers in the browser with webcam examples — no account, no install, fully free.",caps:["Image classifier","Sound classifier","Pose classifier","Export model"],best:"First ML model for every student — live in class",limit:"Fully free. Models are small/teaching-grade; joining your own app may need a little code later.",demo:"Train 'mug vs notebook' (or rock/paper/scissors) live; deliberately use bad photos and watch it fail.",u:"https://teachablemachine.withgoogle.com/train",ul:"Train a model now"},
+{n:"Roboflow",o:"Roboflow · roboflow.com",i:"Ro",cat:"ml",badge:"Free plan",bc:"b-free",acc:"freetier freeapi",d:"End-to-end computer vision: label images, train/deploy detection models and visual workflows — the step after Teachable Machine.",caps:["Object detection","Auto-labeling","Train + deploy","Visual workflows/API"],best:"Real projects: count books, detect defects, spot objects",limit:"Free plan is credit-limited (≈10 credits/mo reported); Playground testing is free.",demo:"Projector: run the same photo through Playground models side-by-side; then show a Teachable-vs-Roboflow difference.",u:"https://roboflow.com/",ul:"Open Roboflow",u2:"https://playground.roboflow.com/",u2l:"Free Playground"},
+{n:"Orange Data Mining",o:"Univ. of Ljubljana · orangedatamining.com",i:"Or",cat:"ml",badge:"Open-source",bc:"b-local",acc:"local freetier",d:"Visual data-mining canvas: load Excel/CSV as widgets, explore, and evaluate prediction models with no scripting.",caps:["CSV/Excel widgets","Visual ML","Evaluation","Text mining"],best:"Spreadsheet-data prediction (marks, attendance patterns*)",limit:"Free desktop install. *Teach responsible use — predictions on students need care and consent.",demo:"Load a dummy class quiz CSV; predict pass/fail and inspect the mistakes together.",u:"https://orangedatamining.com/",ul:"Get Orange free"},
+{n:"KNIME",o:"KNIME · knime.com",i:"KN",cat:"ml",badge:"Free desktop",bc:"b-local",acc:"local freetier",d:"Free open-source visual analytics platform: connect data-prep and ML steps into one readable workflow.",caps:["Visual workflows","Data prep","ML pipelines","Reports"],best:"Older students/teacher demos of full data pipelines",limit:"Core platform free; scheduling/team/deployment features are paid add-ons.",demo:"Show one KNIME workflow end-to-end vs Orange widgets — same idea, different canvas.",u:"https://www.knime.com/knime-analytics-platform",ul:"Get KNIME free"},
+
+/* ---- AUTOMATION / APPS / API ---- */
+{n:"Make",o:"Make · make.com",i:"Mk",cat:"automation",badge:"Free tier",bc:"b-free",acc:"freetier freeapi",d:"Visual drag-and-drop automation with AI agents across thousands of apps — watch every step on one canvas.",caps:["Visual scenarios","AI agents","Routers/filters","Thousands of apps"],best:"Form → sheet → summary → message school workflows",limit:"Free: 1,000 credits/month, 2 active scenarios, 15-min schedule minimum; polling spends credits.",demo:"Pre-built scenario (Prompt G): new sheet row → AI summary → email. Press Run and narrate each module.",u:"https://www.make.com/",ul:"Try Make free"},
+{n:"Zapier",o:"Zapier · zapier.com",i:"Za",cat:"automation",badge:"Free tier",bc:"b-free",acc:"freetier",d:"The easiest 'when this happens, do that' automation with agents and the widest app catalogue for beginners.",caps:["Zaps","AI agents","App connections","Guided setup"],best:"First automation for a non-technical teacher",limit:"Free: 100 tasks/month + agent activities; multi-step Zaps need paid plans and burn tasks fast.",demo:"Same Prompt G in Zapier: count the steps vs Make — which canvas is easier for Class 8?",u:"https://zapier.com/",ul:"Try Zapier free"},
+{n:"n8n",o:"n8n · n8n.io",i:"n8",cat:"automation",badge:"Self-host free",bc:"b-local",acc:"local freeapi freetier",d:"Low-code visual agent/workflow builder with AI nodes and MCP. Self-hosted Community Edition is free with no execution cap.",caps:["AI agent node","400+ integrations","Self-host free","Code escape hatch"],best:"Technical teacher/IT: private agents on a school server",limit:"Cloud has no free tier (from ≈€20/mo); self-hosting needs server care. More technical than Make.",demo:"Projector tour of one agent node + approval step; contrast privacy of self-hosting vs cloud.",u:"https://n8n.io/",ul:"Get n8n free"},
+{n:"Bolt.new",o:"StackBlitz · bolt.new",i:"Bo",cat:"automation",badge:"Free tokens",bc:"b-free",acc:"freetier freeapi",d:"Describe an app in words and Bolt builds a full-stack web app in the browser with hosted preview.",caps:["Prompt-to-app","Full-stack","Hosted preview","GitHub export"],best:"Class project apps/prototypes without coding setup",limit:"Free: 1M tokens/mo (300K/day) with Bolt branding, no custom domain. Most generous builder free tier.",demo:"Prompt: 'quiz app for photosynthesis, 5 questions' — watch it build, then play the quiz.",u:"https://bolt.new/",ul:"Build with Bolt free"},
+{n:"Lovable",o:"Lovable · lovable.dev",i:"Lo",cat:"automation",badge:"Free credits",bc:"b-free",acc:"freetier",d:"Chat-based builder for polished full web apps (frontend + backend + login) — the most complete app per prompt for beginners.",caps:["Prompt-to-web-app","Database/login","Hosting","GitHub sync"],best:"Polished class-project websites/apps",limit:"Free: 5 build credits/day (max 30/mo) + 20 Cloud credits; publishing/visibility limits on free.",demo:"Same one-line app prompt as Bolt — students compare polish, speed and credit cost.",u:"https://lovable.dev/",ul:"Try Lovable free"},
+{n:"Softr",o:"Softr · softr.io",i:"So",cat:"automation",badge:"Free to publish",bc:"b-free",acc:"freetier",d:"Turn Airtable/Google Sheets data into a working portal/app with logins and permissions — no code, publishable on free.",caps:["Apps from your data","Portals","Built-in login","Publish free"],best:"Library/book portal or club directory from a Sheet",limit:"Free: unlimited apps, 5 AI credits/mo, up to 5 app users, 5,000 records, Softr branding.",demo:"Dummy book-sheet → public library portal with search in under 5 minutes.",u:"https://www.softr.io/",ul:"Try Softr free"},
+{n:"Google AI Studio",o:"Google · aistudio.google.com",i:"AI",cat:"automation",badge:"Free API",bc:"b-api",acc:"freeapi freetier",d:"Test Gemini models in a playground and get a free API key (no billing) to power Make/n8n/Bolt apps. Flash/Flash-Lite models are free-tier.",caps:["Gemini playground","Free API key","Prompt testing","Build prototypes"],best:"One free key behind every classroom automation demo",limit:"Per-model rate limits shown in AI Studio (daily reset). Free-tier prompts may be used to improve Google products.",demo:"Teacher creates the key once on projector; students only see the finished Make scenario run.",u:"https://aistudio.google.com/",ul:"Open AI Studio"},
+
+/* ---- AUTOMATION ADDITIONS + TEACHING ---- */
+{n:"Activepieces ★",o:"Activepieces · activepieces.com",i:"Ap",cat:"automation",badge:"Free forever",bc:"b-free",acc:"freetier freeapi",d:"Open-source (MIT) Zapier alternative: visual flows, AI agents, tables and MCP across 700+ integrations. One hosted credit runs a whole flow.",caps:["Visual flows","AI agents","Tables","MCP/API","Self-host Docker"],best:"School office automation with predictable free credits; compare Make/Zapier pricing models",limit:"Cloud Free: $0 forever, no card, 1,000 credits/month, unlimited flows, up to 5 users; runs wait when credits finish. Self-host Community Edition free (MIT).",demo:"Build form → sheet → AI summary → email on the free cloud plan; count credits vs Make steps.",u:"https://www.activepieces.com/",ul:"Try Activepieces free",gem:1},
+{n:"Dify ★",o:"Dify · dify.ai",i:"Di",cat:"automation",badge:"Sandbox free",bc:"b-free",acc:"freetier freeapi",d:"Build ChatGPT-like applications visually: chatbot/chatflow/workflow/agent apps grounded in RAG knowledge bases; publish as web app or API.",caps:["LLM apps","RAG knowledge","Agents","Visual workflows"],best:"Class knowledge assistant app built from chapter PDFs",limit:"Cloud Sandbox free: 200 message credits, 5 apps, 50 knowledge documents / 50MB; then bring your own API key. Community Edition self-hosts with Docker (IT task).",demo:"Teacher builds a Chapter Q&A Chatflow with a dummy PDF knowledge base; students ask questions that only the chapter can answer.",u:"https://dify.ai/",ul:"Try Dify Sandbox",gem:1},
+{n:"Flowise ★",o:"Flowise · flowiseai.com",i:"Fl",cat:"automation",badge:"Archived: learn only",bc:"b-trial",acc:"trial local",d:"Visual drag-and-drop LLM workflow builder (Node-RED for LLMs): Assistant, Chatflow and Agentflow with LangChain nodes, RAG, tools and memory.",caps:["Visual LLM flows","Agents/RAG","LangChain nodes","Human-in-loop"],best:"Teaching how LLM apps are wired — projector concept demo",limit:"WARNING: Flowise is archived/sunsetting in 2026. Self-host an old version only for learning; do NOT start a new school dependency — use Dify for new builds.",demo:"Walk through a Flowise Assistant diagram on the projector (docs), then rebuild the same idea as a Dify Chatflow.",u:"https://flowiseai.com/",ul:"Open Flowise (archived)",gem:1},
+{n:"GitHub Copilot Free / Student",o:"GitHub · github.com",i:"GH",cat:"automation",badge:"Free / Student",bc:"b-free",acc:"freetier",d:"AI coding assistant in VS Code and GitHub: inline completions, Copilot Chat and agent mode that explain and fix code with the student.",caps:["Code completions","Copilot Chat","Agent mode","VS Code/GitHub"],best:"Programming learning for verified students and beginners",limit:"Copilot Free (individuals): 2,000 completions/month + AI credits allowance, auto-selected models, no cloud agent. Verified students (Copilot Student): unlimited completions + credits allowance, limited chat/agent, eligibility rechecked monthly.",demo:"VS Code: deliberately buggy student code — class predicts the fix first, then Copilot Chat explains it.",u:"https://github.com/copilot/",ul:"Get Copilot Free/Student"},
+{n:"Replit AI",o:"Replit · replit.com",i:"Re",cat:"automation",badge:"Trial / education",bc:"b-trial",acc:"trial",d:"Browser IDE with AI Agent (Lite/Full build) and publishing. Important change: the free Starter plan closed to new builders in Nov 2026.",caps:["Browser coding","AI Agent","Publish apps","Databases (Core)"],best:"Teacher-led programming demo via Core trial or education program; compare with Bolt free",limit:"New builders: eligible for a 3-day Core trial; then paid credits. Existing Starter users keep a limited Free Mode allowance. Education discounts are separate — check replit.com/education. Do not promise a permanent free plan.",demo:"Same quiz-app prompt in Replit (teacher trial) vs Bolt.new free: students compare credit models and publishing.",u:"https://replit.com/",ul:"Open Replit"},
+/* ---- TEACHING BLOCK ---- */
+{n:"MagicSchool AI",o:"MagicSchool · magicschool.ai",i:"MS",cat:"teaching",badge:"Free for teachers",bc:"b-free",acc:"freetier",d:"80+ teacher tools: standards-aligned lesson plans, quizzes, worksheets, rubrics, writing feedback, presentations and parent communication, plus Raina chatbot.",caps:["Lesson plans","Quizzes/worksheets","Rubrics","Writing feedback"],best:"Teacher weekly planning: lesson → quiz → rubric in minutes",limit:"Free forever for individual teachers with standard generation limits (dashboard shows remaining). Unlimited generations/history/editing and 50+ student tools are Plus/Enterprise.",demo:"Generate tomorrow's lesson plan + 5-question quiz + rubric for one topic; teacher edits live before class.",u:"https://www.magicschool.ai/",ul:"Try MagicSchool free"},
+{n:"Quizizz AI (Wayground)",o:"Wayground formerly Quizizz · wayground.com",i:"Qz",cat:"teaching",badge:"Free Basic",bc:"b-free",acc:"freetier",d:"Assessments, lessons, flashcards and interactive videos. Wayground AI generates/adapts questions from prompt, PDF, link or video, with read-aloud and accommodations.",caps:["AI-generated quizzes","Lessons/flashcards","Live & homework modes","Reports"],best:"Formative assessment and practice in minutes",limit:"Basic/Starter is free forever for every teacher, no card: limited question types/library, up to 20 activities and 100 students per session (region varies). School plan unlocks all.",demo:"Upload dummy notes → AI quiz (Prompt: water cycle) → run a live projector poll and discuss wrong answers.",u:"https://wayground.com/",ul:"Try Wayground free"},
+{n:"Brisk Teaching",o:"Brisk Teaching · briskteaching.com",i:"Br",cat:"teaching",badge:"Free forever",bc:"b-free",acc:"freetier",d:"AI inside Google/Microsoft tools: turn articles/videos/PDFs into quizzes, slides and questions; change reading level/translate in seconds; draft student feedback the teacher approves.",caps:["Create materials","Feedback drafts","Change level/translate","Student activities"],best:"Feedback and differentiation without leaving Docs/Slides",limit:"Educator Free forever: 20+ tools with usage limits. Targeted/batch insights, Turbo model and unlimited usage are Pro/premium. New sign-ups may get a 14-day Premium trial first.",demo:"Open a dummy Google Doc paragraph → Brisk feedback suggestion (teacher edits); article → 3 reading levels compared.",u:"https://www.briskteaching.com/",ul:"Try Brisk free"},
+{n:"Canva for Education",o:"Canva Education · canva.com",i:"Ca",cat:"teaching",badge:"100% free K-12",bc:"b-free",acc:"freetier",d:"Verified K-12 plan: premium templates and AI tools, assignment hub, LMS integrations (Google Classroom, Teams, Canvas), certificates/posters/worksheets and 1TB storage.",caps:["Slides/posters/worksheets","Safe AI tools","LMS assignments","Templates"],best:"Whole-class design: teacher verifies once, invites students",limit:"100% free only for eligible K-12 teachers/students/schools after verification (re-verify every 3 years). Colleges/universities are not in K-12 Education — check Canva for Campus there.",demo:"Teacher-verified account: build a worksheet from a template and assign it in a sandbox; students collaborate live.",u:"https://www.canva.com/education/",ul:"Get Canva Education"},
+/* ---- LOCAL ---- */
+{n:"Ollama",o:"Ollama · ollama.com",i:"Ol",cat:"local",badge:"Local · free",bc:"b-local",acc:"local noaccount freetier",d:"One-command local LLM runner: download Qwen/Gemma/Llama/Phi models and chat offline in terminal or via apps.",caps:["Run models locally","Offline chat","Local API","Huge model library"],best:"IT/older-student lab PCs; unlimited private chat",limit:"Free forever on your hardware. Needs install + RAM; first download is several GB per model.",demo:"Wi-Fi off → ollama run → ask Prompt A. Class verdict: slower/weaker than cloud, but fully private.",u:"https://ollama.com/",ul:"Get Ollama free"},
+{n:"LM Studio",o:"LM Studio · lmstudio.ai",i:"LM",cat:"local",badge:"Local · free app",bc:"b-local",acc:"local noaccount freetier",d:"Friendly GUI to browse, download and chat with local models, see your GPU/RAM fit, and start a local server — no terminal needed.",caps:["GUI model browser","Offline chat","Local server","Hardware fit hints"],best:"Student lab PCs — the no-code way to run local LLMs",limit:"App free; each model's own licence applies (Apache-2.0 Qwen/Gemma are safest for school use).",demo:"Students pick a model that 'fits my PC' badge, download, and chat — the whole class in parallel.",u:"https://lmstudio.ai/",ul:"Get LM Studio free"},
+{n:"GPT4All",o:"GPT4All · gpt4all.io",i:"G4",cat:"local",badge:"Local · open-source",bc:"b-local",acc:"local noaccount freetier",d:"Free open-source desktop chat for local models, including chatting with your own documents offline.",caps:["Offline chat","Document chat","No account","Open-source app"],best:"Simple offline Q&A on documents in the lab",limit:"Free app; small models only on weak PCs; answers weaker than cloud LLMs.",demo:"Load the dummy chapter as a local document; ask questions with Wi-Fi off.",u:"https://gpt4all.io/",ul:"Get GPT4All free"},
+{n:"Open model picks (Qwen · Gemma · Llama · Phi)",o:"Alibaba · Google · Meta · Microsoft — via Ollama library",i:"QG",cat:"local",badge:"Model guide",bc:"b-local",acc:"local freetier freeapi",d:"The downloadable brains inside Ollama/LM Studio: Qwen (all-round/coding, Apache 2.0), Gemma (small, images+audio), Llama (ecosystem), Phi (tiny reasoning, MIT).",caps:["Qwen 4B–27B","Gemma E2B–31B","Llama 3B/8B","Phi-4-mini"],best:"Choosing the right size brain for each lab PC",limit:"8 GB RAM: 3–4B models · 16 GB: Qwen 9B/Gemma 12B/gpt-oss-20b (tight) · 24 GB+: 26–27B models.",demo:"Same prompt on Qwen 4B vs 9B vs cloud Gemini: students hear/see the size–quality trade-off.",u:"https://ollama.com/library",ul:"Browse model library"},
+{n:"AnythingLLM ★",o:"Mintplex Labs · anythingllm.com",i:"AL",cat:"local",badge:"Desktop free",bc:"b-local",acc:"local freetier noaccount",d:"One-click desktop app: drag in PDFs, documents and notes into workspaces, then chat/RAG with local (or your chosen cloud) models, agents and skills. MIT open-source.",caps:["Documents RAG","Local models","Agents/skills","No account","Meeting assistant"],best:"Private class knowledge assistant on the lab PC — files never leave the device",limit:"Desktop is free, single-user, no sign-up, unlimited on your own hardware/model. Do not expose the desktop app publicly (no auth); multi-user class server = Docker/IT setup.",demo:"Wi-Fi OFF: drag the dummy chapter PDF into a workspace and ask a chapter-only question; compare vs NotebookLM podcast/privacy.",u:"https://anythingllm.com/download",ul:"Download AnythingLLM free",gem:1}
+];
+
+/* ================= MATRIX DATA =================
+   scores: [Reason, Research, Write, Study/Deck/Podcast, Image, Video, Audio/Speech, Vision/ML/Data, Automate/API/App, Offline]
+   2 = core strength, 1 = basic/partial, 0 = not its job */
+var MATRIX = [
+["ChatGPT Free",[2,1,2,1,2,0,1,1,0,0],"Unlimited text; tools capped","https://chatgpt.com/"],
+["Google Gemini",[2,2,2,1,2,0,1,2,0,0],"Images + Deep Research on free","https://gemini.google.com/"],
+["Claude Free",[2,1,2,1,0,0,1,1,0,0],"Best writer; 5-hour limits","https://claude.ai/"],
+["DeepSeek",[2,1,2,0,0,0,0,1,0,0],"No cap, no paid plan; privacy warning","https://chat.deepseek.com/"],
+["Perplexity Free",[1,2,1,0,0,0,0,0,0,0],"Citations on every answer","https://www.perplexity.ai/"],
+["Duck.ai",[1,0,1,0,1,0,0,1,0,0],"No account; several models; daily limit","https://duck.ai/"],
+["Elicit",[1,2,1,0,0,0,0,0,0,0],"138M+ papers → extraction table","https://elicit.com/"],
+["Consensus",[1,2,1,0,0,0,0,0,0,0],"Paper-only answers + meter","https://consensus.app/"],
+["Semantic Scholar",[0,2,0,0,0,0,0,1,0,0],"Fully free; TLDRs + citation graph","https://www.semanticscholar.org/"],
+["Gemini Notebook",[1,1,1,1,0,0,2,1,0,0],"Only YOUR files + podcast","https://notebooklm.google.com/"],
+["Gamma",[1,0,1,2,1,0,0,0,0,0],"Prompt→deck; 400 credits once","https://gamma.app/"],
+["Canva",[0,0,1,2,2,1,1,1,0,0],"Design control; AI uses limited/mo","https://www.canva.com/"],
+["Leonardo AI",[0,0,0,0,2,1,0,1,0,0],"150 tokens/day; public posts","https://leonardo.ai/"],
+["Adobe Firefly",[0,0,0,1,2,1,0,1,0,0],"Commercial-safe; limited free","https://www.adobe.com/products/firefly.html"],
+["Kling AI",[0,0,0,0,1,2,0,0,0,0],"Daily login credits; watermark","https://klingai.com/"],
+["Suno",[0,0,1,0,0,0,2,0,0,0],"50 credits/day; personal use only","https://suno.com/"],
+["ElevenLabs",[0,0,0,0,0,0,2,0,0,0],"≈10 min/mo free; script control","https://elevenlabs.io/"],
+["Teachable Machine",[0,0,0,0,0,0,1,2,0,1],"Free/no account; train live","https://teachablemachine.withgoogle.com/train"],
+["Roboflow",[0,0,0,0,0,0,0,2,1,0],"Real vision projects; Playground free","https://roboflow.com/"],
+["Orange / KNIME",[0,0,0,0,0,0,0,2,0,1],"Spreadsheet ML, visual widgets","https://orangedatamining.com/"],
+["Make",[1,0,1,0,0,0,0,0,2,0],"1,000 credits/mo; visual agents","https://www.make.com/"],
+["n8n",[1,0,1,0,0,0,0,0,2,1],"Self-host free; more technical","https://n8n.io/"],
+["Bolt.new",[1,0,1,1,1,0,0,0,1,0],"1M tokens/mo; prompt-to-app","https://bolt.new/"],
+["Google AI Studio",[2,1,2,0,1,0,1,2,2,0],"Free Gemini API playground+key","https://aistudio.google.com/"],
+["Ollama / LM Studio (local)",[1,0,1,0,0,0,0,1,1,2],"Unlimited offline; needs RAM","https://ollama.com/"],
+["MagicSchool AI",[1,0,2,2,0,0,0,0,0,0],"Free teachers; lessons/quizzes/rubrics","https://www.magicschool.ai/"],
+["Quizizz (Wayground)",[0,0,1,2,0,0,0,0,0,0],"Free Basic forever; AI quizzes","https://wayground.com/"],
+["Brisk Teaching",[1,0,2,1,0,0,0,0,0,0],"Free educator; feedback in Docs","https://www.briskteaching.com/"],
+["Wolfram Alpha",[2,0,0,0,0,0,0,1,0,0],"Free answers; step-by-step is Pro","https://www.wolframalpha.com/"],
+["Quizlet AI",[0,0,1,2,0,0,0,0,0,0],"Free cards; Learn/AI capped","https://quizlet.com/ai"],
+["Anki (+AI cards)",[0,0,1,2,0,0,0,0,0,1],"Desktop/Android free; iOS paid","https://apps.ankiweb.net/"],
+["GitMind",[0,0,1,2,1,0,1,0,0,0],"Free capped maps/credits","https://gitmind.com/"],
+["Mapify",[0,0,1,2,0,0,1,0,0,0],"30 one-time credits trial","https://mapify.so/"],
+["Ideogram",[0,0,0,1,2,0,0,0,0,0],"New accounts: 0 free credits","https://ideogram.ai/"],
+["CapCut",[0,0,0,1,0,2,1,0,0,0],"Basic editing free; AI is Pro/limited","https://www.capcut.com/"],
+["Activepieces ★",[1,0,1,0,0,0,0,0,2,1],"Free 1,000 credits/mo; MIT self-host","https://www.activepieces.com/"],
+["Dify ★",[2,0,2,1,0,0,1,1,2,1],"Sandbox free; build RAG apps","https://dify.ai/"],
+["Flowise ★",[1,0,1,0,0,0,0,1,2,1],"Archived — concept demo only","https://flowiseai.com/"],
+["AnythingLLM ★",[1,1,1,1,0,0,1,1,1,2],"Local docs assistant; MIT free","https://anythingllm.com/"],
+["GitHub Copilot Student",[1,0,1,0,0,0,0,1,1,0],"Verified students free; unlimited completions","https://github.com/copilot/"],
+["Obsidian",[0,0,1,1,0,0,0,0,0,2],"App free, local files; AI plugins own key","https://obsidian.md/"]
+];
+
+/* ================= RENDER CARDS ================= */
+var grids = {chat:"grid-chat",research:"grid-research",study:"grid-study",slides:"grid-slides",media:"grid-media",ml:"grid-ml",automation:"grid-automation",local:"grid-local",teaching:"grid-teaching"};
+TOOLS.forEach(function(t, idx){
+  var grid = document.getElementById(grids[t.cat]); if(!grid) return;
+  var el = document.createElement("article");
+  el.className = "card";
+  el.dataset.cat = t.cat;
+  el.dataset.access = t.acc;
+  el.dataset.search = (t.n+" "+t.o+" "+t.d+" "+t.best+" "+t.limit+" "+t.demo+" "+t.caps.join(" ")).toLowerCase();
+  var chips = t.caps.map(function(c){return '<span class="chip">'+c+'</span>';}).join("");
+  var second = t.u2 ? '<a class="ghost" href="'+t.u2+'" target="_blank" rel="noopener">'+t.u2l+' ↗</a>' : "";
+  var _m = t.o.match(/[a-z0-9.-]+\.[a-z]{2,}/i);
+  var _dom = _m ? _m[0] : "ollama.com";
+  el.innerHTML =
+    '<div class="card-top"><div class="logo" title="'+t.n+'"><span class="ini">'+t.i+'</span><img src="'+logoSrc(_dom)+'" alt="'+t.n+' logo" loading="lazy" onerror="this.remove()"></div>'+
+    '<div><h3>'+t.n+'</h3><div class="org">'+t.o+'</div></div>'+
+    (t.gem ? '<span class="badge b-gem">★ Hidden Gem</span>' : '')+'<span class="badge '+t.bc+'">'+t.badge+'</span></div>'+
+    '<p class="desc">'+t.d+'</p>'+
+    '<div class="chips">'+chips+'</div>'+
+    '<dl><dt>Best for</dt><dd>'+t.best+'</dd>'+
+    '<dt>Free limit (check live)</dt><dd>'+t.limit+'</dd>'+
+    '<dt>2-minute school demo</dt><dd class="demo">'+t.demo+'</dd></dl>'+
+    '<div class="card-links"><a class="try" href="'+t.u+'" target="_blank" rel="noopener">'+t.ul+' ↗</a>'+second+'</div>';
+  grid.appendChild(el);
+});
+
+/* ================= RENDER MATRIX ================= */
+var mb = document.getElementById("matrixBody");
+MATRIX.forEach(function(r){
+  var tr = document.createElement("tr");
+  var sym = [2,1,0].map(function(k){
+    return k===2 ? '<span class="dot full" title="Core strength">●</span>'
+         : k===1 ? '<span class="dot half" title="Basic / partial">◐</span>'
+         : '<span class="dot zero" title="Not its job">○</span>';
+  });
+  var cells = r[1].map(function(v){ return "<td>"+sym[v]+"</td>"; }).join("");
+  var _mdom = "ollama.com"; try{ _mdom = new URL(r[3]).hostname; }catch(e){}
+  tr.innerHTML = '<td><a class="toolcell" href="'+r[3]+'" target="_blank" rel="noopener"><img src="'+logoSrc(_mdom)+'" alt="" loading="lazy" onerror="this.remove()"><span>'+r[0]+'</span></a></td>' + cells +
+                 '<td class="note">'+r[2]+'</td>';
+  mb.appendChild(tr);
+});
+
+/* ================= FILTERING ================= */
+var activeCat = "all";
+var searchInput = document.getElementById("searchInput");
+var accessFilter = document.getElementById("accessFilter");
+var resultCount = document.getElementById("resultCount");
+
+function applyFilters(){
+  var q = searchInput.value.trim().toLowerCase();
+  var acc = accessFilter.value;
+  var visible = 0;
+  document.querySelectorAll(".card").forEach(function(card){
+    var okCat = activeCat==="all" || card.dataset.cat===activeCat;
+    var okAcc = acc==="all" || (" "+card.dataset.access+" ").indexOf(" "+acc+" ")>-1;
+    var okQ = !q || card.dataset.search.indexOf(q)>-1;
+    var show = okCat && okAcc && okQ;
+    card.style.display = show ? "" : "none";
+    if(show) visible++;
+  });
+  document.querySelectorAll(".tool-section").forEach(function(sec){
+    var any = sec.querySelectorAll(".card:not([style*='display: none'])");
+    sec.style.display = any.length ? "" : "none";
+  });
+  resultCount.textContent = visible + " of " + TOOLS.length + " tools shown";
+}
+searchInput.addEventListener("input", applyFilters);
+accessFilter.addEventListener("change", applyFilters);
+document.querySelectorAll("#catPills .pill").forEach(function(pill){
+  pill.addEventListener("click", function(){
+    document.querySelectorAll("#catPills .pill").forEach(function(p){p.classList.remove("active");});
+    pill.classList.add("active");
+    activeCat = pill.dataset.cat;
+    applyFilters();
+  });
+});
+applyFilters();
+
+/* ================= DEMO CHECKLIST ================= */
+var checks = document.querySelectorAll(".demo-check");
+var progressText = document.getElementById("progressText");
+function updateProgress(){
+  var done = 0; checks.forEach(function(c){ if(c.checked) done++; });
+  progressText.textContent = done + " of " + checks.length + " demo steps completed" + (done===checks.length ? " — training complete. Well done, teacher!" : "");
+}
+checks.forEach(function(c){ c.addEventListener("change", updateProgress); });
+updateProgress();
+</script>
+<script>
+/* ================= V4 MOTION: reveal, 3D tilt, parallax, counters, gestures ================= */
+(function(){
+"use strict";
+var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+/* scroll progress bar + topbar shadow + back-to-top */
+var bar = document.createElement("div"); bar.id = "scrollProgress"; document.body.appendChild(bar);
+var topbar = document.querySelector(".topbar");
+var back = document.createElement("button"); back.id = "backTop"; back.type = "button";
+back.textContent = "↑"; back.setAttribute("aria-label","Back to top"); document.body.appendChild(back);
+back.addEventListener("click", function(){ window.scrollTo({top:0, behavior: RM ? "auto" : "smooth"}); });
+function onScroll(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  if(topbar) topbar.classList.toggle("scrolled", h.scrollTop > 8);
+  back.classList.toggle("show", h.scrollTop > 600);
+}
+window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+/* staggered scroll reveal */
+var revealEls = document.querySelectorAll(".hero .kicker,.hero h1,.hero .sub,.hero-stats,.hero-logos,.hero-cta,.sec-head,.card,.gem,.decide,.step,.prep,.safety,.eco,.top5,.cat-tile,.promptbank,.strip,.matrix-wrap,.progress");
+revealEls.forEach(function(el,i){ el.classList.add("reveal"); el.dataset.d = ((i % 6) * 70) + "ms"; el.style.setProperty("--d", el.dataset.d); });
+if(RM || !("IntersectionObserver" in window)){
+  revealEls.forEach(function(el){ el.classList.remove("reveal"); });
+} else {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      var t = en.target;
+      if(en.intersectionRatio >= 0.12){
+        /* scrolling down to it -> text appears (staggered) */
+        t.style.setProperty("--d", t.dataset.d || "0ms");
+        t.classList.add("in");
+        setTimeout(function(){ t.style.setProperty("--d","0ms"); }, 950);
+      } else {
+        /* scrolling past / away -> text disappears (fade + blur + rise away) */
+        t.style.setProperty("--d","0ms");
+        t.classList.remove("in");
+      }
+    });
+  }, {threshold:[0,0.12,0.35]});
+  revealEls.forEach(function(el){ io.observe(el); });
+}
+
+/* animated hero counters */
+document.querySelectorAll(".stat b").forEach(function(el){
+  var m = el.textContent.trim().match(/^(\d+)(.*)$/);
+  if(!m) return;
+  var target = parseInt(m[1],10), suffix = m[2] || "";
+  if(RM || target === 0) return;
+  var start = null;
+  function step(ts){
+    if(!start) start = ts;
+    var p = Math.min((ts - start) / 1200, 1);
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * eased) + suffix;
+    if(p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+});
+
+/* hero aurora parallax (mouse) */
+var hero = document.querySelector(".hero");
+if(hero && fine && !RM){
+  hero.addEventListener("pointermove", function(ev){
+    var r = hero.getBoundingClientRect();
+    hero.style.setProperty("--hx", (((ev.clientX - r.left) / r.width) * 100) + "%");
+    hero.style.setProperty("--hy", (((ev.clientY - r.top) / r.height) * 100) + "%");
+  }, {passive:true});
+}
+
+/* magnetic hero buttons */
+if(fine && !RM){
+  document.querySelectorAll(".hero-cta .btn").forEach(function(btn){
+    btn.addEventListener("pointermove", function(ev){
+      var r = btn.getBoundingClientRect();
+      var x = (ev.clientX - r.left) / r.width - 0.5;
+      var y = (ev.clientY - r.top) / r.height - 0.5;
+      btn.style.transform = "translate(" + (x * 10).toFixed(1) + "px," + (y * 8).toFixed(1) + "px)";
+    });
+    btn.addEventListener("pointerleave", function(){ btn.style.transform = ""; });
+  });
+}
+
+/* 3D tilt + cursor spotlight on cards/tiles */
+if(fine && !RM){
+  document.querySelectorAll(".card,.gem,.eco,.cat-tile,.decide").forEach(function(el){
+    el.addEventListener("pointermove", function(ev){
+      var r = el.getBoundingClientRect();
+      var px = (ev.clientX - r.left) / r.width;
+      var py = (ev.clientY - r.top) / r.height;
+      el.style.setProperty("--mx", (px * 100) + "%");
+      el.style.setProperty("--my", (py * 100) + "%");
+      var rx = (0.5 - py) * 7, ry = (px - 0.5) * 9;
+      el.style.transform = "perspective(950px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) translateY(-4px)";
+    });
+    el.addEventListener("pointerleave", function(){ el.style.transform = ""; });
+  });
+}
+
+/* drag-to-scroll the comparison matrix (mouse gesture) */
+var mw = document.querySelector(".matrix-wrap");
+if(mw && fine){
+  var down = false, startX = 0, startL = 0, moved = false;
+  mw.addEventListener("pointerdown", function(ev){
+    if(ev.pointerType !== "mouse") return;
+    down = true; moved = false; startX = ev.clientX; startL = mw.scrollLeft;
+  });
+  window.addEventListener("pointermove", function(ev){
+    if(!down) return;
+    var dx = ev.clientX - startX;
+    if(Math.abs(dx) > 6) moved = true;
+    mw.scrollLeft = startL - dx;
+  }, {passive:true});
+  window.addEventListener("pointerup", function(){ down = false; setTimeout(function(){ moved = false; }, 60); });
+  mw.addEventListener("click", function(ev){
+    if(moved){ ev.preventDefault(); ev.stopPropagation(); moved = false; }
+  }, true);
+}
+})();
+</script>
+<img src="assets/free-ai-tools-school-trainingassets/ceo-image.jpg" alt="CEO" style="width:100%;height:100%;object-fit:cover;" />
+</body>
+</html>
