@@ -1,0 +1,89 @@
+/* Responsive lab layouts driven by available stage width */
+@container stage (max-width: 1000px) {
+  .demo-grid { grid-template-columns: minmax(0, 1fr); }
+  .side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+@container stage (max-width: 860px) {
+  .lab-head h2 { font-size: clamp(30px, 4.6vw, 42px); }
+  .explore-split { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@container stage (max-width: 720px) {
+  .side { display: flex; flex-direction: column; }
+  .learn-layout { grid-template-columns: minmax(0, 1fr); }
+  .learn-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .mini-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .criteria-panel, .ranking-panel { padding: 12px; }
+  .decision-grid { grid-template-columns: minmax(0, 1fr); }
+  .nlp-result { grid-template-columns: minmax(0, 1fr); }
+  .nlp-readout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .puzzle-layout { flex-direction: column; align-items: stretch; gap: 14px; }
+  .board-shell { flex: none; align-self: center; width: min(100%, 336px); }
+  .puzzle-controls { flex: none; width: 100%; }
+  .goal-card { width: 100%; }
+  .forecast-controls { align-items: flex-start; }
+}
+@container stage (max-width: 620px) {
+  .demo-card { padding: 17px 15px 16px; border-radius: 21px; }
+  .side-card { padding: 16px 15px 15px; border-radius: 19px; }
+  .card-head { flex-wrap: wrap; gap: 8px; }
+  .card-head .badge, .card-head .legend { margin-top: 0; }
+  .learn-side { display: flex; }
+  .mini-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .speech-results { grid-template-columns: minmax(0, 1fr); }
+  .auto-result { grid-template-columns: minmax(0, 1fr); }
+  .auto-result .auto-reply-cell { grid-column: auto; }
+  .nlp-readout { display: flex; }
+  .preset-row { justify-content: flex-start; }
+  .chart-legend .legend-note { width: 100%; margin-left: 0; }
+  .stage .lab-head { margin-bottom: 18px; }
+  .lab-foot { margin-top: 15px; }
+  .pager-slot { width: 100%; }
+  .pager { width: 100%; justify-content: space-between; }
+  .pager-btn { flex: 1; max-width: none; }
+  .side-head { margin-bottom: 10px; }
+  .formula { font-size: 19px; text-align: center; }
+  .stat-grid-3 .stat strong { font-size: 16px; }
+  .tile { font-size: clamp(28px, 9vw, 36px); border-radius: 14px; }
+  .puzzle-board { --gap: 8px; }
+}
+@container stage (max-width: 480px) {
+  .lab-meta { margin-bottom: 10px; }
+  .try-line { padding: 9px 11px; font-size: 12.6px; }
+  .speech-input-row { flex-direction: column; }
+  .speech-input-row .btn { width: 100%; }
+  .cv-toolbar .btn-primary { width: 100%; }
+  .demo-actions .btn { flex: 1 1 auto; }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat strong { font-size: 20px; }
+  .forecast-big strong { font-size: 28px; }
+  .nlp-reply-body p { min-height: 0; }
+  .auto-input-wrap .sample-row { align-items: flex-start; }
+  .pager-btn { padding: 5px 9px; font-size: 11.3px; }
+  .pipeline { min-width: 500px; }
+}
+@container stage (max-width: 380px) {
+  .mini-metrics { grid-template-columns: minmax(0, 1fr); }
+  .stat-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-grid-3 .stat:last-child { grid-column: 1 / -1; }
+  .criteria-panel, .ranking-panel { padding: 10px; }
+  .card-head h3 { font-size: 21px; }
+}
+
+/* Print-friendly fallback: keep content readable if printed */
+@media print {
+  body { background: #fff; color: #0f172a; }
+  body::before, body::after, .sidebar, .topbar, .site-foot { display: none !important; }
+  .main { margin: 0; }
+  .view[hidden] { display: block !important; }
+  .stage { max-width: none; padding: 0; }
+  .demo-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

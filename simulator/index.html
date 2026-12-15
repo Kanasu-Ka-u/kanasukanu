@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An interactive demonstration of the eight core capabilities of artificial intelligence: learning, NLP, computer vision, speech, decision making, forecasting, automation and reasoning.">
+<title>AI Capability Lab — 8 Capabilities of Artificial Intelligence, Demonstrated</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/overview.css">
+<link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/lab-shell.css">
+<link rel="stylesheet" href="css/lab-a.css">
+<link rel="stylesheet" href="css/lab-b.css">
+<link rel="stylesheet" href="css/lab-c.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+  <symbol id="i-learn" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-6"/><path d="M4.5 11.5v6c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-6"/></symbol>
+  <symbol id="i-nlp" viewBox="0 0 24 24"><path d="M21 11.5a8.3 8.3 0 0 1-8.3 8.3H7.7L3 22v-6.1A8.3 8.3 0 1 1 21 11.5z"/><path d="M8 10h8M8 13.6h5"/></symbol>
+  <symbol id="i-vision" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.8 9.5-6.8 9.5 6.8 9.5 6.8-3.5 6.8-9.5 6.8S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-speech" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.2 11a6.8 6.8 0 0 0 13.6 0M12 17.8V21.5M8.5 21.5h7"/></symbol>
+  <symbol id="i-decision" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></symbol>
+  <symbol id="i-forecast" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l3.5-3.5 3 3L19 8"/><path d="M15.5 8H19v3.5"/><path d="M7 19.5h3" stroke-dasharray="1 2.2"/></symbol>
+  <symbol id="i-automation" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.8H11l-1 7.7 8.5-11.3H12l1-7.7z"/></symbol>
+  <symbol id="i-reasoning" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6.6 16.7M12 11.5l5.4 5.2"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2l11 6.8-11 6.8V5.2z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8L11 3z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3L3.5 8.3"/><path d="M3.5 3.5v4.8h4.8"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M4 12h16"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3.5 7h3c4.5 0 6 10 10.5 10h3.5"/><path d="M3.5 17h3c1.8 0 3.2-1.6 4.5-3.8M14 8.5C15 7.7 16.2 7 17 7h3.5"/><path d="M18 4.5L20.5 7 18 9.5M18 14.5l2.5 2.5-2.5 2.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-bolt-small" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.8H11l-1 7.7 8.5-11.3H12l1-7.7z"/></symbol>
+  <symbol id="i-soundwave" viewBox="0 0 24 24"><path d="M3 10v4M7 7v10M11 4v16M15 7v10M19 10v4"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4.5 15.5V12l2-4.5h11l2 4.5v3.5"/><path d="M3 15.5h18v3h-2.5M6.5 18.5h11"/><circle cx="7.5" cy="15.8" r="1.4"/><circle cx="16.5" cy="15.8" r="1.4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1z"/><path d="M3.5 12h4.7l1.6-2.6 2.6 5.2 1.6-2.6h6.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.2"/></symbol>
+  <symbol id="i-enter" viewBox="0 0 24 24"><path d="M20 5v7a3 3 0 0 1-3 3H5"/><path d="M9 11l-4 4 4 4"/></symbol>
+</svg>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#overview" data-nav="overview" aria-label="AI Capability Lab home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 2.4l2.3 6.3 6.3 2.3-6.3 2.3L12 19.6l-2.3-6.3L3.4 11l6.3-2.3L12 2.4z" fill="currentColor"/><circle cx="18.6" cy="18.4" r="2.2" fill="currentColor"/></svg>
+    </span>
+    <span class="brand-copy"><strong>AI Capability Lab</strong><small>Interactive demonstration</small></span>
+  </a>
+
+  <div class="side-intro">
+    <span class="side-eyebrow">8 Capabilities of AI</span>
+    <p>Eight live demos. One for every core capability.</p>
+  </div>
+
+  <nav class="side-nav" aria-label="Capabilities">
+    <button class="nav-item is-active" type="button" data-nav="overview" aria-current="page"><span class="nav-num">00</span><span class="nav-label">Overview</span></button>
+    <button class="nav-item" type="button" data-nav="1"><span class="nav-num">01</span><span class="nav-label">Learning from Data</span></button>
+    <button class="nav-item" type="button" data-nav="2"><span class="nav-num">02</span><span class="nav-label">Natural Language Processing</span></button>
+    <button class="nav-item" type="button" data-nav="3"><span class="nav-num">03</span><span class="nav-label">Computer Vision</span></button>
+    <button class="nav-item" type="button" data-nav="4"><span class="nav-num">04</span><span class="nav-label">Speech Recognition</span></button>
+    <button class="nav-item" type="button" data-nav="5"><span class="nav-num">05</span><span class="nav-label">Decision Making</span></button>
+    <button class="nav-item" type="button" data-nav="6"><span class="nav-num">06</span><span class="nav-label">Prediction &amp; Forecasting</span></button>
+    <button class="nav-item" type="button" data-nav="7"><span class="nav-num">07</span><span class="nav-label">Automation</span></button>
+    <button class="nav-item" type="button" data-nav="8"><span class="nav-num">08</span><span class="nav-label">Problem Solving &amp; Reasoning</span></button>
+  </nav>
+
+  <div class="side-foot">
+    <span class="pulse-dot" aria-hidden="true"></span>
+    <div><b>Works offline</b><small>No setup · runs in your browser</small></div>
+  </div>
+</aside>
+
+<main class="main" id="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-kicker" id="topbarKicker">Interactive demo</span>
+      <span class="topbar-sep" aria-hidden="true">/</span>
+      <span class="topbar-title" id="topbarTitle">Overview</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="top-btn" type="button" id="prevTop" data-step="-1"><svg class="icon"><use href="#i-arrow-left"/></svg><span>Previous</span></button>
+      <button class="top-btn top-btn-next" type="button" id="nextTop" data-step="1"><span>Next</span><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+    </div>
+  </div>
+
+  <div class="stage">
+
+    <!-- ============================= OVERVIEW ============================= -->
+    <section class="view overview is-active" id="view-overview" data-view="overview">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Interactive demo · 8 capabilities</span>
+          <h1>Artificial intelligence,<br><span class="grad-text">demonstrated.</span></h1>
+          <p class="hero-lead">Don't just read what AI can do — try it. Eight hands-on labs show how machines learn from data, understand language and images, hear your voice, decide, forecast, automate and solve problems.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" type="button" data-nav="1"><svg class="icon"><use href="#i-play"/></svg>Start with Lab 01</button>
+            <button class="btn btn-ghost btn-lg" type="button" id="exploreBtn"><svg class="icon"><use href="#i-grid"/></svg>Explore all 8 labs</button>
+          </div>
+          <div class="hero-meta">
+            <span><b>8</b> live labs</span>
+            <span><b>~15</b> min to explore</span>
+            <span><b>0</b> setup needed</span>
+          </div>
+        </div>
+
+        <div class="orbit" aria-label="Map of the eight capabilities">
+          <div class="orbit-glow" aria-hidden="true"></div>
+          <div class="orbit-ring ring-1" aria-hidden="true"></div>
+          <div class="orbit-ring ring-2" aria-hidden="true"></div>
+          <div class="orbit-ring ring-3" aria-hidden="true"></div>
+          <div class="orbit-hub" aria-hidden="true">
+            <span class="hub-num">8</span>
+            <span class="hub-label">AI capabilities</span>
+          </div>
+          <button class="orbit-node" type="button" data-nav="1" style="--x:0%;--y:-37%;--a:#a78bfa;--ar:167,139,250"><b>01</b>Learning</button>
+          <button class="orbit-node" type="button" data-nav="2" style="--x:26.16%;--y:-26.16%;--a:#22d3ee;--ar:34,211,238"><b>02</b>Language</button>
+          <button class="orbit-node" type="button" data-nav="3" style="--x:37%;--y:0%;--a:#fbbf24;--ar:251,191,36"><b>03</b>Vision</button>
+          <button class="orbit-node" type="button" data-nav="4" style="--x:26.16%;--y:26.16%;--a:#f472b6;--ar:244,114,182"><b>04</b>Speech</button>
+          <button class="orbit-node" type="button" data-nav="5" style="--x:0%;--y:37%;--a:#34d399;--ar:52,211,153"><b>05</b>Decisions</button>
+          <button class="orbit-node" type="button" data-nav="6" style="--x:-26.16%;--y:26.16%;--a:#60a5fa;--ar:96,165,250"><b>06</b>Forecasting</button>
+          <button class="orbit-node" type="button" data-nav="7" style="--x:-37%;--y:0%;--a:#fb923c;--ar:251,146,60"><b>07</b>Automation</button>
+          <button class="orbit-node" type="button" data-nav="8" style="--x:-26.16%;--y:-26.16%;--a:#a3e635;--ar:163,230,53"><b>08</b>Reasoning</button>
+        </div>
+      </div>
+
+      <section class="cap-section" id="capabilities">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">The eight capabilities</span>
+            <h2>Pick one. Try it live.</h2>
+          </div>
+          <p>Every card opens a hands-on lab — no slides, just cause and effect.</p>
+        </div>
+
+        <div class="cap-grid">
+          <button class="cap-card" type="button" data-nav="1" style="--a:#a78bfa;--ar:167,139,250">
+            <span class="card-top"><span class="card-icon"><svg class="icon"><use href="#i-learn"/></svg></span><span class="card-no">01</span></span>
+            <span class="card-title">Learning from Data</span>
+            <span class="card-desc">AI can learn patterns from large amounts of data and improve its performance over time.</span>
+            <span class="card-foot"><span>Train a live model</span><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+          </button>
+          <button class="cap-card" type="button" data-nav="2" style="--a:#22d3ee;--ar:34,211,238">
+            <span class="card-top"><span class="card-icon"><svg class="icon"><use href="#i-nlp"/></svg></span><span class="card-no">02</span></span>
+            <span class="card-title">Natural Language Processing (NLP)</span>
+            <span class="card-desc">AI can understand, interpret, and generate human language, enabling chatbots, translators, and virtual assistants.</span>
+            <span class="card-foot"><span>Read, interpret &amp; reply</span><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+          </button>
+          <button class="cap-card" type="button" data-nav="3" style="--a:#fbbf24;--ar:251,191,36">
+            <span class="card-top"><span class="card-icon"><svg class="icon"><use href="#i-vision"/></svg></span><span class="card-no">03</span></span>
+            <span class="card-title">Computer Vision</span>
+            <span class="card-desc">AI can analyze and recognize objects, faces, text, and scenes in images and videos.</span>
+            <span class="card-foot"><span>Scan a scene</span><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+          </button>
+          <button class="cap-card" type="button" data-nav="4" style="--a:#f472b6;--ar:244,114,182">
+            <span class="card-top"><span class="card-icon"><svg class="icon"><use href="#i-speech"/></svg></span><span class="card-no">04</span></span>
+            <span class="card-title">Speech Recognition</span>
+            <span class="card-desc">AI can convert spoken language into text and understand voice commands.</span>
+            <span class="card-foot"><span>Speak a command</span><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+          </button>
+          <button class="cap-card" type="button" data-nav="5" style="--a:#34d399;--ar:52,211,153">
+            <span class="card-top"><span class="card-icon"><svg class="icon"><use href="#i-decision"/></svg></span><span class="card-no">05</span></span>
+            <span class="card-title">Decision Making</span>
+            <span class="card-desc">AI can evaluate information and recommend or choose appropriate actions based on objectives.</span>
+            <span class="card-foot"><span>Weigh options &amp; choose</span><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+          </button>
+          <button class="cap-card" type="button" data-nav="6" style="--a:#60a5fa;--ar:96,165,250">
+            <span class="card-top"><span class="card-icon"><svg class="icon"><use href="#i-forecast"/></svg></span><span class="card-no">06</span></span>
+            <span class="card-title">Prediction and Forecasting</span>
+            <span class="card-desc">AI can predict future outcomes such as weather, sales trends, stock movements, or equipment failures.</span>
+            <span class="card-foot"><span>Forecast what's next</span><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+          </button>
+          <button class="cap-card" type="button" data-nav="7" style="--a:#fb923c;--ar:251,146,60">
+            <span class="card-top"><span class="card-icon"><svg class="icon"><use href="#i-automation"/></svg></span><span class="card-no">07</span></span>
+            <span class="card-title">Automation</span>
+            <span class="card-desc">AI can automate repetitive tasks, increasing efficiency and reducing human effort.</span>
+            <span class="card-foot"><span>Run a workflow</span><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+          </button>
+          <button class="cap-card" type="button" data-nav="8" style="--a:#a3e635;--ar:163,230,53">
+            <span class="card-top"><span class="card-icon"><svg class="icon"><use href="#i-reasoning"/></svg></span><span class="card-no">08</span></span>
+            <span class="card-title">Problem Solving and Reasoning</span>
+            <span class="card-desc">AI can analyze complex situations, identify solutions, and assist in planning and decision-making.</span>
+            <span class="card-foot"><span>Solve a puzzle with AI</span><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="examples-section" id="examples">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">AI you already use</span>
+            <h2>One product. Many capabilities.</h2>
+          </div>
+          <p>Familiar tools combine several of these abilities at once.</p>
+        </div>
+
+        <div class="examples-grid">
+          <article class="ex-card" style="--a:#f472b6;--ar:244,114,182">
+            <div class="ex-top"><span class="ex-icon"><svg class="icon"><use href="#i-soundwave"/></svg></span><h3>Siri</h3></div>
+            <p>Hears your voice, works out what you asked, picks the right action and runs it.</p>
+            <div class="ex-chips">
+              <span class="ex-chip" style="--a:#22d3ee;--ar:34,211,238"><b>02</b>NLP</span>
+              <span class="ex-chip" style="--a:#f472b6;--ar:244,114,182"><b>04</b>Speech</span>
+              <span class="ex-chip" style="--a:#34d399;--ar:52,211,153"><b>05</b>Decisions</span>
+              <span class="ex-chip" style="--a:#fb923c;--ar:251,146,60"><b>07</b>Automation</span>
+            </div>
+          </article>
+
+          <article class="ex-card" style="--a:#22d3ee;--ar:34,211,238">
+            <div class="ex-top"><span class="ex-icon"><svg class="icon"><use href="#i-spark"/></svg></span><h3>Microsoft Copilot</h3></div>
+            <p>Understands your prompt, draws on patterns learned from huge text datasets and reasons through an answer — and can read images and screens too.</p>
+            <div class="ex-chips">
+              <span class="ex-chip" style="--a:#a78bfa;--ar:167,139,250"><b>01</b>Learning</span>
+              <span class="ex-chip" style="--a:#22d3ee;--ar:34,211,238"><b>02</b>NLP</span>
+              <span class="ex-chip" style="--a:#fbbf24;--ar:251,191,36"><b>03</b>Vision</span>
+              <span class="ex-chip" style="--a:#a3e635;--ar:163,230,53"><b>08</b>Reasoning</span>
+            </div>
+          </article>
+
+          <article class="ex-card" style="--a:#fbbf24;--ar:251,191,36">
+            <div class="ex-top"><span class="ex-icon"><svg class="icon"><use href="#i-car"/></svg></span><h3>Self-driving cars</h3></div>
+            <p>Cameras recognize lanes, people and signs. The system predicts how things will move, then chooses a safe action.</p>
+            <div class="ex-chips">
+              <span class="ex-chip" style="--a:#fbbf24;--ar:251,191,36"><b>03</b>Vision</span>
+              <span class="ex-chip" style="--a:#60a5fa;--ar:96,165,250"><b>06</b>Forecasting</span>
+              <span class="ex-chip" style="--a:#34d399;--ar:52,211,153"><b>05</b>Decisions</span>
+              <span class="ex-chip" style="--a:#a3e635;--ar:163,230,53"><b>08</b>Reasoning</span>
+            </div>
+          </article>
+
+          <article class="ex-card" style="--a:#60a5fa;--ar:96,165,250">
+            <div class="ex-top"><span class="ex-icon"><svg class="icon"><use href="#i-play"/></svg></span><h3>Recommendation systems</h3></div>
+            <p>YouTube and Netflix learn from millions of viewing patterns and predict what you'll want to watch next.</p>
+            <div class="ex-chips">
+              <span class="ex-chip" style="--a:#a78bfa;--ar:167,139,250"><b>01</b>Learning</span>
+              <span class="ex-chip" style="--a:#60a5fa;--ar:96,165,250"><b>06</b>Prediction</span>
+            </div>
+          </article>
+
+          <article class="ex-card" style="--a:#34d399;--ar:52,211,153">
+            <div class="ex-top"><span class="ex-icon"><svg class="icon"><use href="#i-heart"/></svg></span><h3>Medical diagnosis tools</h3></div>
+            <p>Learn from medical data, spot anomalies in scans and images, and flag likely conditions for doctors to review.</p>
+            <div class="ex-chips">
+              <span class="ex-chip" style="--a:#fbbf24;--ar:251,191,36"><b>03</b>Vision</span>
+              <span class="ex-chip" style="--a:#a78bfa;--ar:167,139,250"><b>01</b>Learning</span>
+              <span class="ex-chip" style="--a:#60a5fa;--ar:96,165,250"><b>06</b>Prediction</span>
+              <span class="ex-chip" style="--a:#a3e635;--ar:163,230,53"><b>08</b>Reasoning</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <p class="overview-note"><svg class="icon"><use href="#i-info"/></svg><span>Every lab is a simplified, transparent demonstration that runs entirely in your browser. Nothing you type, draw or say is uploaded.</span></p>
+    </section>
+
+    <!-- ============================= LAB 01 ============================= -->
+    <section class="view lab accent-1" id="lab-1" data-view="1" hidden>
+      <header class="lab-head">
+        <div class="lab-meta">
+          <span class="lab-no">01</span>
+          <span class="lab-icon"><svg class="icon"><use href="#i-learn"/></svg></span>
+          <span class="lab-cap">Capability 01 of 08</span>
+        </div>
+        <h2>Learning from Data</h2>
+        <p class="lab-def">AI can learn patterns from large amounts of data and improve its performance over time.</p>
+        <div class="try-line"><span class="try-tag">Try it</span><span>Click the graph to add students, then press <b>Train model</b> and watch the AI fit a line to the data.</span></div>
+      </header>
+
+      <div class="demo-grid">
+        <div class="demo-card">
+          <div class="card-head">
+            <div><span class="card-eyebrow">Interactive model</span><h3>Study hours → Exam score</h3></div>
+            <div class="legend">
+              <span><i class="legend-dot legend-data"></i>Students</span>
+              <span><i class="legend-dot legend-ai"></i>AI prediction</span>
+            </div>
+          </div>
+
+          <div class="learn-layout">
+            <div class="learn-chart-wrap">
+              <svg id="learnChart" class="learn-chart" viewBox="0 0 600 380" role="img" aria-label="Scatter plot of study hours against exam score with an AI-fitted prediction line"></svg>
+              <div class="chart-hint">Click anywhere on the graph to add a student</div>
+            </div>
+
+            <div class="learn-side">
+              <div class="mini-metrics">
+                <div class="mini-metric"><span>Training round</span><strong id="learnEpoch">0 / 80</strong></div>
+                <div class="mini-metric"><span>Average error (loss)</span><strong id="learnLoss">—</strong></div>
+                <div class="mini-metric"><span>Students in data</span><strong id="learnCount">14</strong></div>
+              </div>
+              <div class="pred-box">
+                <div class="pred-top">
+                  <label for="learnHours">Ask the AI about a student who studies</label>
+                  <output id="learnHoursOut" for="learnHours">5.0 hrs</output>
+                </div>
+                <input class="range range-violet" type="range" id="learnHours" min="0" max="10" step="0.5" value="5">
+                <div class="pred-result"><span>Predicted exam score</span><strong id="learnPred">—</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-actions">
+            <button class="btn btn-primary" type="button" id="learnTrain"><svg class="icon"><use href="#i-spark"/></svg><span id="learnTrainLabel">Train model</span></button>
+            <button class="btn btn-ghost" type="button" id="learnReset"><svg class="icon"><use href="#i-reset"/></svg>Reset data</button>
+            <span class="action-status" id="learnStatus" role="status">Model untrained — the line is a random guess.</span>
+          </div>
+        </div>
+
+        <aside class="side" aria-label="Learning lab explanation">
+          <div class="side-card">
+            <div class="side-head"><h4>Live model</h4><span class="side-badge">score = w × hours + b</span></div>
+            <div class="formula" aria-live="off">score = <b id="learnW">1.00</b> × hours + <b id="learnB">20.0</b></div>
+            <p class="side-note" id="learnFormulaNote">A random starting point: the AI begins with slope 1.00 and intercept 20.0, then adjusts both to shrink its error.</p>
+            <div class="progress-line"><span id="learnTrainBar"></span></div>
+            <div class="progress-caption"><span>Learning progress</span><span id="learnProgressText">Not started</span></div>
+          </div>
+          <div class="side-card side-card-soft">
+            <h4>What's happening</h4>
+            <p>The AI starts with a random line. It compares its guess with every student's result, measures how wrong it is (the <b>loss</b>), and nudges the line's slope and position to reduce that error. After many rounds, the pattern emerges — without anyone programming the formula.</p>
+            <p>Add a new student and the old line is no longer the best fit. Retraining lets the model learn from the updated data.</p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="lab-foot">
+        <div class="seen"><span class="seen-label">Seen in</span><div class="seen-chips"><span class="seen-chip">YouTube &amp; Netflix recommendations</span><span class="seen-chip">Spam filters</span><span class="seen-chip">Medical diagnosis tools</span></div></div>
+        <div class="pager-slot"></div>
+      </footer>
+    </section>
+
+    <!-- ============================= LAB 02 ============================= -->
+    <section class="view lab accent-2" id="lab-2" data-view="2" hidden>
+      <header class="lab-head">
+        <div class="lab-meta">
+          <span class="lab-no">02</span>
+          <span class="lab-icon"><svg class="icon"><use href="#i-nlp"/></svg></span>
+          <span class="lab-cap">Capability 02 of 08</span>
+        </div>
+        <h2>Natural Language Processing (NLP)</h2>
+        <p class="lab-def">AI can understand, interpret, and generate human language, enabling chatbots, translators, and virtual assistants.</p>
+        <div class="try-line"><span class="try-tag">Try it</span><span>Edit the message or pick a sample, then press <b>Analyze language</b>. See how the AI breaks down meaning, mood and intent — and drafts a reply.</span></div>
+      </header>
+
+      <div class="demo-grid">
+        <div class="demo-card">
+          <div class="card-head">
+            <div><span class="card-eyebrow">Language lab</span><h3>Read, interpret &amp; respond</h3></div>
+            <span class="badge badge-cyan">Runs offline</span>
+          </div>
+
+          <div class="nlp-input-wrap">
+            <label class="sr-only" for="nlpInput">Message for the AI</label>
+            <textarea id="nlpInput" class="text-area" rows="3" maxlength="500" placeholder="Type a message, e.g. “I love the camera, but the battery drains too fast. Can I get a refund?”"></textarea>
+            <div class="sample-row">
+              <span class="sample-label">Try:</span>
+              <button class="chip-btn" type="button" data-nlp-sample="refund">Refund request</button>
+              <button class="chip-btn" type="button" data-nlp-sample="booking">Book a cab</button>
+              <button class="chip-btn" type="button" data-nlp-sample="weather">Weather question</button>
+              <button class="chip-btn" type="button" data-nlp-sample="praise">Happy feedback</button>
+            </div>
+          </div>
+
+          <div class="nlp-actions">
+            <button class="btn btn-primary" type="button" id="nlpAnalyze"><svg class="icon"><use href="#i-spark"/></svg>Analyze language</button>
+            <span class="action-status" id="nlpInputHint" role="status">Press Ctrl + Enter to analyze quickly.</span>
+          </div>
+
+          <div class="nlp-result" id="nlpResult">
+            <div class="nlp-understand">
+              <span class="mini-label">How the AI reads it</span>
+              <p class="annotated" id="nlpAnnotated"></p>
+              <div class="tag-groups">
+                <div><span class="mini-label">Keywords</span><div class="chips" id="nlpKeywords"></div></div>
+                <div><span class="mini-label">Entities</span><div class="chips chips-entity" id="nlpEntities"></div></div>
+              </div>
+            </div>
+
+            <div class="nlp-readout">
+              <div class="readout-block">
+                <div class="readout-top"><span class="mini-label">Sentiment</span><strong id="nlpSentLabel">—</strong></div>
+                <div class="sent-meter" aria-hidden="true">
+                  <div class="sent-track"><span class="sent-mid"></span><span class="sent-fill" id="nlpSentFill"></span></div>
+                  <div class="sent-scale"><span>Negative</span><span>Neutral</span><span>Positive</span></div>
+                </div>
+                <div class="readout-sub"><span id="nlpSentConf">—</span><span id="nlpSentScore">—</span></div>
+              </div>
+              <div class="readout-block">
+                <div class="readout-top"><span class="mini-label">Intent</span><strong id="nlpIntent">—</strong></div>
+                <div class="intent-confidence"><span id="nlpIntentConf">—</span><div class="intent-track"><span id="nlpIntentBar"></span></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="nlp-reply">
+            <span class="ai-avatar" aria-hidden="true">AI</span>
+            <div class="nlp-reply-body">
+              <div class="reply-head"><span class="mini-label">Generated reply</span><span class="tone-chip" id="nlpReplyTone">—</span></div>
+              <p id="nlpReplyText" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side" aria-label="NLP lab explanation">
+          <div class="side-card">
+            <div class="side-head"><h4>Language pipeline</h4><span class="side-badge" id="nlpTokenBadge">0 tokens</span></div>
+            <ol class="steps" id="nlpSteps">
+              <li class="step" data-step="tokens"><span class="step-dot">1</span><div><b>Tokenize</b><small id="nlpStepTokens">Split the message into words</small></div></li>
+              <li class="step" data-step="sentiment"><span class="step-dot">2</span><div><b>Score sentiment</b><small id="nlpStepSent">Look for opinion words, negation and “but”</small></div></li>
+              <li class="step" data-step="intent"><span class="step-dot">3</span><div><b>Detect intent</b><small id="nlpStepIntent">Match what the user wants to do</small></div></li>
+              <li class="step" data-step="reply"><span class="step-dot">4</span><div><b>Generate a reply</b><small id="nlpStepReply">Draft a response with the right tone</small></div></li>
+            </ol>
+          </div>
+          <div class="side-card side-card-soft">
+            <h4>What's happening</h4>
+            <p>The message is split into tokens, opinion words are scored (with special handling for negation and contrast words like <b>“but”</b>), and keyword rules pick the most likely intent. A response template then fills in detected details like times and places.</p>
+            <p class="side-fine">This demo uses a compact, transparent rule-based language model so it works offline. Production assistants replace those rules with large neural language models trained on vast amounts of text.</p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="lab-foot">
+        <div class="seen"><span class="seen-label">Seen in</span><div class="seen-chips"><span class="seen-chip">Siri</span><span class="seen-chip">Microsoft Copilot</span><span class="seen-chip">Chatbots</span><span class="seen-chip">Translation tools</span></div></div>
+        <div class="pager-slot"></div>
+      </footer>
+    </section>
+
+    <!-- ============================= LAB 03 ============================= -->
+    <section class="view lab accent-3" id="lab-3" data-view="3" hidden>
+      <header class="lab-head">
+        <div class="lab-meta">
+          <span class="lab-no">03</span>
+          <span class="lab-icon"><svg class="icon"><use href="#i-vision"/></svg></span>
+          <span class="lab-cap">Capability 03 of 08</span>
+        </div>
+        <h2>Computer Vision</h2>
+        <p class="lab-def">AI can analyze and recognize objects, faces, text, and scenes in images and videos.</p>
+        <div class="try-line"><span class="try-tag">Try it</span><span>Add or randomize shapes, then press <b>Scan scene</b>. The scanner reads the actual pixels, finds each object and labels it with a confidence score.</span></div>
+      </header>
+
+      <div class="demo-grid">
+        <div class="demo-card">
+          <div class="card-head">
+            <div><span class="card-eyebrow">Object recognition scanner</span><h3>From pixels to recognized objects</h3></div>
+            <span class="badge badge-amber">Live pixel analysis</span>
+          </div>
+
+          <div class="cv-stage">
+            <canvas id="cvScene" class="cv-canvas" width="760" height="450" aria-label="Scene containing coloured circles, squares and triangles"></canvas>
+            <canvas id="cvOverlay" class="cv-overlay" width="760" height="450" aria-hidden="true"></canvas>
+          </div>
+
+          <div class="cv-toolbar">
+            <button class="btn btn-primary" type="button" id="cvScan"><svg class="icon"><use href="#i-scan"/></svg><span id="cvScanLabel">Scan scene</span></button>
+            <div class="cv-tools">
+              <button class="tool-btn" type="button" id="cvAddCircle"><svg class="icon"><use href="#i-plus"/></svg>Circle</button>
+              <button class="tool-btn" type="button" id="cvAddSquare"><svg class="icon"><use href="#i-plus"/></svg>Square</button>
+              <button class="tool-btn" type="button" id="cvAddTriangle"><svg class="icon"><use href="#i-plus"/></svg>Triangle</button>
+              <button class="tool-btn" type="button" id="cvRandomize"><svg class="icon"><use href="#i-shuffle"/></svg>Randomize</button>
+              <button class="tool-btn" type="button" id="cvReset"><svg class="icon"><use href="#i-reset"/></svg>Reset</button>
+            </div>
+          </div>
+          <div class="action-status" id="cvStatus" role="status">Scene ready — 4 objects placed. Press Scan scene.</div>
+        </div>
+
+        <aside class="side" aria-label="Computer vision lab explanation">
+          <div class="side-card">
+            <div class="side-head"><h4>Vision readout</h4><span class="side-badge" id="cvReadoutBadge">Awaiting scan</span></div>
+            <div class="stat-grid stat-grid-3">
+              <div class="stat"><span>Objects</span><strong id="cvStatObjects">—</strong></div>
+              <div class="stat"><span>Avg. confidence</span><strong id="cvStatConf">—</strong></div>
+              <div class="stat"><span>Pixels analyzed</span><strong id="cvStatPixels">342,000</strong></div>
+            </div>
+            <div class="tally" id="cvTally">
+              <div class="tally-row" style="--tc:#22d3ee"><span class="tally-name"><i></i>Circle</span><div class="tally-bar"><b id="cvTallyCircleBar"></b></div><span class="tally-count" id="cvTallyCircle">0</span></div>
+              <div class="tally-row" style="--tc:#a78bfa"><span class="tally-name"><i></i>Square</span><div class="tally-bar"><b id="cvTallySquareBar"></b></div><span class="tally-count" id="cvTallySquare">0</span></div>
+              <div class="tally-row" style="--tc:#fbbf24"><span class="tally-name"><i></i>Triangle</span><div class="tally-bar"><b id="cvTallyTriangleBar"></b></div><span class="tally-count" id="cvTallyTriangle">0</span></div>
+            </div>
+            <p class="side-note" id="cvReadoutNote">Each object's pixels are grouped and its shape is measured. Run a scan to see the counts.</p>
+          </div>
+          <div class="side-card side-card-soft">
+            <h4>What's happening</h4>
+            <p>A camera doesn't see “a circle” — it sees a grid of coloured pixels. The scanner separates bright foreground objects from the dark background, groups connected pixels into regions, then measures each region's geometry (its bounding box and fill ratio) to classify it.</p>
+            <p>This is classical computer vision. Modern systems use deep neural networks to recognize faces, read text and understand whole scenes — but the starting point is the same: turn pixels into meaning.</p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="lab-foot">
+        <div class="seen"><span class="seen-label">Seen in</span><div class="seen-chips"><span class="seen-chip">Self-driving cars</span><span class="seen-chip">Medical diagnosis tools</span><span class="seen-chip">Microsoft Copilot</span><span class="seen-chip">Face unlock</span></div></div>
+        <div class="pager-slot"></div>
+      </footer>
+    </section>
+
+    <!-- ============================= LAB 04 ============================= -->
+    <section class="view lab accent-4" id="lab-4" data-view="4" hidden>
+      <header class="lab-head">
+        <div class="lab-meta">
+          <span class="lab-no">04</span>
+          <span class="lab-icon"><svg class="icon"><use href="#i-speech"/></svg></span>
+          <span class="lab-cap">Capability 04 of 08</span>
+        </div>
+        <h2>Speech Recognition</h2>
+        <p class="lab-def">AI can convert spoken language into text and understand voice commands.</p>
+        <div class="try-line"><span class="try-tag">Try it</span><span>Press the mic and say “Turn on the lights” or “Set a timer for 10 minutes”. No microphone? Type a command or pick a sample below.</span></div>
+      </header>
+
+      <div class="demo-grid">
+        <div class="demo-card">
+          <div class="card-head">
+            <div><span class="card-eyebrow">Voice assistant</span><h3>Speak a command. Watch AI understand it.</h3></div>
+            <span class="badge badge-pink" id="speechSupport">Checking microphone…</span>
+          </div>
+
+          <div class="voice-panel" id="voicePanel">
+            <div class="speech-wave" id="speechWave" aria-hidden="true"></div>
+            <button class="mic-btn" type="button" id="speechMic" aria-label="Start listening">
+              <svg class="icon icon-mic"><use href="#i-speech"/></svg>
+              <svg class="icon icon-stop"><use href="#i-stop"/></svg>
+            </button>
+            <div class="voice-status">
+              <span class="voice-state" id="speechStatus" role="status">Ready when you are</span>
+              <p class="voice-caption" id="speechCaption">Press the mic and speak a command. Your browser will ask for microphone permission.</p>
+            </div>
+            <div class="voice-controls">
+              <label class="select-wrap" for="speechLang"><span>Language</span>
+                <select id="speechLang">
+                  <option value="en-IN">English (India)</option>
+                  <option value="en-US">English (US)</option>
+                  <option value="en-GB">English (UK)</option>
+                </select>
+              </label>
+              <button class="btn btn-ghost btn-sm" type="button" id="speechSpeakReply" disabled><svg class="icon"><use href="#i-volume"/></svg>Speak AI reply</button>
+            </div>
+          </div>
+
+          <div class="speech-fallback">
+            <label class="mini-label" for="speechType">No microphone? Type a command or pick a sample</label>
+            <div class="speech-input-row">
+              <input class="text-input" type="text" id="speechType" maxlength="140" autocomplete="off" placeholder="e.g. Remind me to call mom at 6 pm">
+              <button class="btn btn-secondary btn-sm" type="button" id="speechRun"><svg class="icon"><use href="#i-enter"/></svg>Run command</button>
+            </div>
+            <div class="sample-row">
+              <span class="sample-label">Try:</span>
+              <button class="chip-btn" type="button" data-speech-sample="Turn on the lights">Turn on the lights</button>
+              <button class="chip-btn" type="button" data-speech-sample="Set a timer for 10 minutes">Set a timer</button>
+              <button class="chip-btn" type="button" data-speech-sample="What's the weather in Mumbai?">Weather in Mumbai</button>
+              <button class="chip-btn" type="button" data-speech-sample="Remind me to call mom at 6 pm">Set a reminder</button>
+            </div>
+          </div>
+
+          <div class="speech-results" id="speechResults">
+            <div class="result-card">
+              <span class="mini-label">Transcript</span>
+              <p id="speechTranscript" class="result-main is-muted">Your words will appear here.</p>
+            </div>
+            <div class="result-card">
+              <span class="mini-label">Understood</span>
+              <div id="speechIntentWrap"><p class="result-main is-muted">Intent and key details will appear here.</p></div>
+            </div>
+            <div class="result-card result-reply">
+              <span class="mini-label">AI action &amp; reply</span>
+              <p id="speechReply" class="result-main is-muted">The assistant's response will appear here.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side" aria-label="Speech recognition lab explanation">
+          <div class="side-card">
+            <div class="side-head"><h4>Voice pipeline</h4><span class="side-badge" id="speechBadge">Waiting</span></div>
+            <ol class="steps" id="speechSteps">
+              <li class="step" data-step="capture"><span class="step-dot">1</span><div><b>Capture speech</b><small id="speechStepCapture">Turn sound waves into text</small></div></li>
+              <li class="step" data-step="understand"><span class="step-dot">2</span><div><b>Understand meaning</b><small id="speechStepUnderstand">Find the intent and details</small></div></li>
+              <li class="step" data-step="decide"><span class="step-dot">3</span><div><b>Choose an action</b><small id="speechStepDecide">Map intent to a task</small></div></li>
+              <li class="step" data-step="respond"><span class="step-dot">4</span><div><b>Respond</b><small id="speechStepRespond">Confirm with a reply</small></div></li>
+            </ol>
+          </div>
+          <div class="side-card side-card-soft">
+            <h4>What's happening</h4>
+            <p>Speech recognition turns microphone audio into words. The live mic uses your browser's built-in speech service (available in Edge and Chrome, and it may need an internet connection). The simulator below never records audio — it sends typed or sample text straight to the same command parser.</p>
+            <p>The parser matches patterns to work out what you want, pulls out details like duration, device, place or time, then picks an action and a reply. Full voice assistants add much larger speech and language models on top of this idea.</p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="lab-foot">
+        <div class="seen"><span class="seen-label">Seen in</span><div class="seen-chips"><span class="seen-chip">Siri</span><span class="seen-chip">Virtual assistants</span><span class="seen-chip">Voice search</span><span class="seen-chip">Live captions</span></div></div>
+        <div class="pager-slot"></div>
+      </footer>
+    </section>
+
+    <!-- ============================= LAB 05 ============================= -->
+    <section class="view lab accent-5" id="lab-5" data-view="5" hidden>
+      <header class="lab-head">
+        <div class="lab-meta">
+          <span class="lab-no">05</span>
+          <span class="lab-icon"><svg class="icon"><use href="#i-decision"/></svg></span>
+          <span class="lab-cap">Capability 05 of 08</span>
+        </div>
+        <h2>Decision Making</h2>
+        <p class="lab-def">AI can evaluate information and recommend or choose appropriate actions based on objectives.</p>
+        <div class="try-line"><span class="try-tag">Try it</span><span>Move the priority sliders or choose a preset. The AI re-scores all three laptops instantly — and explains why its pick changes.</span></div>
+      </header>
+
+      <div class="demo-grid">
+        <div class="demo-card">
+          <div class="card-head card-head-wrap">
+            <div><span class="card-eyebrow">Decision engine</span><h3>Which laptop should Riya buy?</h3></div>
+            <div class="preset-row" id="decisionPresets" aria-label="Priority presets">
+              <button class="chip-btn is-active" type="button" data-preset="allround">All-rounder</button>
+              <button class="chip-btn" type="button" data-preset="power">Performance seeker</button>
+              <button class="chip-btn" type="button" data-preset="budget">Budget student</button>
+              <button class="chip-btn" type="button" data-preset="travel">Frequent traveler</button>
+            </div>
+          </div>
+          <p class="card-sub">Each option is rated 1–5 on four criteria. Tell the AI what matters most by setting the weights (1–10).</p>
+
+          <div class="decision-grid">
+            <div class="criteria-panel">
+              <span class="mini-label">What matters to Riya?</span>
+              <div id="decisionCriteria"></div>
+            </div>
+            <div class="ranking-panel">
+              <span class="mini-label">Ranked by fit</span>
+              <div id="decisionRanking"></div>
+            </div>
+          </div>
+
+          <div class="decision-memo">
+            <span class="memo-icon"><svg class="icon"><use href="#i-spark"/></svg></span>
+            <div><span class="mini-label">AI recommendation</span><p id="decisionMemo"></p></div>
+          </div>
+        </div>
+
+        <aside class="side" aria-label="Decision making lab explanation">
+          <div class="side-card">
+            <div class="side-head"><h4>Decision snapshot</h4><span class="side-badge">Updates live</span></div>
+            <div class="stat-grid">
+              <div class="stat"><span>AI pick</span><strong id="decPick" class="stat-text">—</strong><small id="decPickSub">Best overall fit</small></div>
+              <div class="stat"><span>Top score</span><strong id="decScore">—</strong><small>Out of 100</small></div>
+              <div class="stat"><span>Margin</span><strong id="decMargin">—</strong><small>Over 2nd place</small></div>
+              <div class="stat"><span>Top priority</span><strong id="decPriority" class="stat-text-sm">—</strong><small id="decPrioritySub">Weight 0 / 10</small></div>
+            </div>
+          </div>
+          <div class="side-card side-card-soft">
+            <h4>What's happening</h4>
+            <p>A decision engine combines options, criteria and priorities. Here each laptop has a 1–5 rating on four criteria. The AI multiplies every rating by the weight you set, adds the results, then ranks the options. The winner is the option with the highest weighted score.</p>
+            <p>Change the weights and the recommendation can flip. That's why good decision systems show their criteria and trade-offs — so people can check the reasoning, not just the answer.</p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="lab-foot">
+        <div class="seen"><span class="seen-label">Seen in</span><div class="seen-chips"><span class="seen-chip">Recommendation systems</span><span class="seen-chip">Self-driving cars</span><span class="seen-chip">Siri</span><span class="seen-chip">Medical triage tools</span></div></div>
+        <div class="pager-slot"></div>
+      </footer>
+    </section>
+
+    <!-- ============================= LAB 06 ============================= -->
+    <section class="view lab accent-6" id="lab-6" data-view="6" hidden>
+      <header class="lab-head">
+        <div class="lab-meta">
+          <span class="lab-no">06</span>
+          <span class="lab-icon"><svg class="icon"><use href="#i-forecast"/></svg></span>
+          <span class="lab-cap">Capability 06 of 08</span>
+        </div>
+        <h2>Prediction and Forecasting</h2>
+        <p class="lab-def">AI can predict future outcomes such as weather, sales trends, stock movements, or equipment failures.</p>
+        <div class="try-line"><span class="try-tag">Try it</span><span>Switch datasets, change the forecast horizon and add a “what-if” uplift. The model projects 24 months of history forward — with an uncertainty range.</span></div>
+      </header>
+
+      <div class="demo-grid">
+        <div class="demo-card">
+          <div class="card-head">
+            <div><span class="card-eyebrow">Forecast studio</span><h3>See the trend before it happens</h3></div>
+            <span class="badge badge-blue">Trend + seasonality</span>
+          </div>
+
+          <div class="forecast-controls">
+            <div class="control-block">
+              <span class="mini-label">Dataset</span>
+              <div class="segmented" id="forecastDatasets" role="group" aria-label="Forecast dataset">
+                <button type="button" class="is-active" data-key="online" aria-pressed="true">Online sales</button>
+                <button type="button" data-key="cold" aria-pressed="false">Cold drinks</button>
+                <button type="button" data-key="travel" aria-pressed="false">Travel bookings</button>
+              </div>
+            </div>
+            <div class="control-block">
+              <span class="mini-label">Horizon</span>
+              <div class="segmented" id="forecastHorizons" role="group" aria-label="Forecast horizon">
+                <button type="button" data-h="3" aria-pressed="false">3 mo</button>
+                <button type="button" data-h="6" class="is-active" aria-pressed="true">6 mo</button>
+                <button type="button" data-h="9" aria-pressed="false">9 mo</button>
+              </div>
+            </div>
+            <div class="control-block control-uplift">
+              <label class="mini-label" for="forecastUplift">What-if campaign uplift: <output id="forecastUpliftOut" for="forecastUplift">0%</output></label>
+              <input class="range range-blue" type="range" id="forecastUplift" min="0" max="30" step="5" value="0">
+            </div>
+          </div>
+
+          <div class="forecast-chart-wrap" id="forecastChartWrap">
+            <svg id="forecastChart" class="forecast-chart" viewBox="0 0 760 390" role="img" aria-labelledby="forecastChartTitle forecastChartDesc">
+              <title id="forecastChartTitle">Forecast chart</title>
+              <desc id="forecastChartDesc">Historical values and an AI forecast with a confidence band.</desc>
+            </svg>
+            <div class="chart-tip" id="forecastTip" role="tooltip" hidden></div>
+          </div>
+
+          <div class="chart-legend">
+            <span><i class="legend-line legend-actual"></i>Actual (24 months)</span>
+            <span><i class="legend-dash legend-forecast"></i>AI forecast</span>
+            <span><i class="legend-band"></i>80% confidence range</span>
+            <span class="legend-note" id="forecastLegendNote">Hover or focus a point for details</span>
+          </div>
+        </div>
+
+        <aside class="side" aria-label="Forecasting lab explanation">
+          <div class="side-card">
+            <div class="side-head"><h4>Forecast signals</h4><span class="side-badge" id="forecastSideBadge">Online store sales</span></div>
+            <div class="forecast-hero">
+              <span class="mini-label" id="forecastNextLabel">Next month</span>
+              <div class="forecast-big"><strong id="forecastNextVal">—</strong><span class="delta-chip" id="forecastDelta">—</span></div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><span>Long-term trend</span><strong id="forecastTrendVal">—</strong><small id="forecastTrendLabel">Per month</small></div>
+              <div class="stat"><span>Model fit (R²)</span><strong id="forecastFit">—</strong><small>On 24 months of history</small></div>
+              <div class="stat"><span>80% range</span><strong id="forecastRange" class="stat-text-sm">—</strong><small>Next month</small></div>
+              <div class="stat"><span>Seasonal peak</span><strong id="forecastPeak">—</strong><small>Repeating yearly pattern</small></div>
+            </div>
+            <p class="side-note" id="forecastInsight"></p>
+          </div>
+          <div class="side-card side-card-soft">
+            <h4>What's happening</h4>
+            <p>The model separates the history into two patterns: a long-term <b>trend</b> (a straight-line fit) and <b>seasonality</b> (the average boost or dip for each calendar month). It projects both forward, applies your what-if uplift, then adds a confidence band that widens the further it looks.</p>
+            <p>Forecasts are probabilistic — not certainties. Real systems combine many such models with live data and continually update as new observations arrive.</p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="lab-foot">
+        <div class="seen"><span class="seen-label">Seen in</span><div class="seen-chips"><span class="seen-chip">Weather forecasts</span><span class="seen-chip">Retail &amp; sales planning</span><span class="seen-chip">Stock movement models</span><span class="seen-chip">Equipment failure alerts</span></div></div>
+        <div class="pager-slot"></div>
+      </footer>
+    </section>
+
+    <!-- ============================= LAB 07 ============================= -->
+    <section class="view lab accent-7" id="lab-7" data-view="7" hidden>
+      <header class="lab-head">
+        <div class="lab-meta">
+          <span class="lab-no">07</span>
+          <span class="lab-icon"><svg class="icon"><use href="#i-automation"/></svg></span>
+          <span class="lab-cap">Capability 07 of 08</span>
+        </div>
+        <h2>Automation</h2>
+        <p class="lab-def">AI can automate repetitive tasks, increasing efficiency and reducing human effort.</p>
+        <div class="try-line"><span class="try-tag">Try it</span><span>Pick a customer message — or edit it — and press <b>Run automation</b>. Watch AI classify, extract, route and respond in one workflow.</span></div>
+      </header>
+
+      <div class="demo-grid">
+        <div class="demo-card">
+          <div class="card-head">
+            <div><span class="card-eyebrow">Automation studio</span><h3>Customer message triage</h3></div>
+            <span class="badge badge-orange">5-step workflow</span>
+          </div>
+
+          <div class="auto-input-wrap">
+            <label class="mini-label" for="autoInput">Incoming customer message <span class="label-hint">(pick a sample or type your own)</span></label>
+            <textarea id="autoInput" class="text-area" rows="2" maxlength="420">Hi, I was charged twice for order #4821. Please refund the extra ₹1,499 to my card.</textarea>
+            <div class="sample-row">
+              <span class="sample-label">Samples:</span>
+              <button class="chip-btn" type="button" data-auto-sample="refund">Refund request</button>
+              <button class="chip-btn" type="button" data-auto-sample="tech">App crash</button>
+              <button class="chip-btn" type="button" data-auto-sample="delivery">Late delivery</button>
+              <button class="chip-btn" type="button" data-auto-sample="account">Account update</button>
+            </div>
+          </div>
+
+          <div class="pipeline-scroll">
+            <ol class="pipeline" id="autoPipeline" aria-label="Automation workflow steps">
+              <li class="pipe-node" id="autoNode1">
+                <span class="pipe-icon"><svg class="icon"><use href="#i-nlp"/></svg></span>
+                <b>Receive</b><small id="autoSub1">New message</small>
+              </li>
+              <li class="pipe-node" id="autoNode2">
+                <span class="pipe-icon"><svg class="icon"><use href="#i-spark"/></svg></span>
+                <b>Classify</b><small id="autoSub2">Waiting</small>
+              </li>
+              <li class="pipe-node" id="autoNode3">
+                <span class="pipe-icon"><svg class="icon"><use href="#i-grid"/></svg></span>
+                <b>Extract</b><small id="autoSub3">Waiting</small>
+              </li>
+              <li class="pipe-node" id="autoNode4">
+                <span class="pipe-icon"><svg class="icon"><use href="#i-reasoning"/></svg></span>
+                <b>Route</b><small id="autoSub4">Waiting</small>
+              </li>
+              <li class="pipe-node" id="autoNode5">
+                <span class="pipe-icon"><svg class="icon"><use href="#i-bolt-small"/></svg></span>
+                <b>Act</b><small id="autoSub5">Waiting</small>
+              </li>
+            </ol>
+          </div>
+
+          <div class="demo-actions">
+            <button class="btn btn-primary" type="button" id="autoRun"><svg class="icon"><use href="#i-bolt-small"/></svg><span id="autoRunLabel">Run automation</span></button>
+            <span class="action-status" id="autoStatus" role="status">Ready. One click does the work of five manual steps.</span>
+          </div>
+
+          <div class="auto-result is-empty" id="autoResult" aria-live="polite">
+            <div class="auto-res-cell">
+              <span class="mini-label">Category &amp; priority</span>
+              <div id="autoCategoryWrap"><p class="result-main is-muted">Waiting for automation…</p></div>
+            </div>
+            <div class="auto-res-cell">
+              <span class="mini-label">Extracted details</span>
+              <div class="chips" id="autoFields"><span class="placeholder-dash">—</span></div>
+            </div>
+            <div class="auto-res-cell">
+              <span class="mini-label">Routed to</span>
+              <div id="autoRouting"><p class="result-main is-muted">—</p></div>
+            </div>
+            <div class="auto-res-cell auto-reply-cell">
+              <span class="mini-label">Draft reply <span class="tone-chip tone-soft">Auto-generated</span></span>
+              <div class="auto-reply-row"><span class="ai-avatar" aria-hidden="true">AI</span><p id="autoReply">The drafted reply and completed actions will appear here.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side" aria-label="Automation lab explanation">
+          <div class="side-card">
+            <div class="side-head"><h4>Live activity log</h4><span class="side-badge" id="autoBadge">Idle</span></div>
+            <div class="auto-impact">
+              <div><span class="mini-label">Time saved <em>(simulated)</em></span><strong id="autoSaved">0.0s</strong></div>
+              <div><span class="mini-label">Messages automated</span><strong id="autoCount">0</strong></div>
+            </div>
+            <div class="activity-log" id="autoLog" aria-live="polite">
+              <p class="log-empty">Waiting for a message…</p>
+            </div>
+          </div>
+          <div class="side-card side-card-soft">
+            <h4>What's happening</h4>
+            <p>Automation connects understanding to action. The AI reads an unstructured message, classifies it, pulls out key details, chooses where it belongs and triggers the next systems — a ticket, a reply and a route — without a person doing each repetitive step.</p>
+            <p>This workflow runs locally with transparent rules. Real deployments connect the same five stages to email, CRM, billing and help-desk tools, and escalate unusual cases to people.</p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="lab-foot">
+        <div class="seen"><span class="seen-label">Seen in</span><div class="seen-chips"><span class="seen-chip">Email triage</span><span class="seen-chip">Invoice processing</span><span class="seen-chip">IT help desks</span><span class="seen-chip">Siri shortcuts</span></div></div>
+        <div class="pager-slot"></div>
+      </footer>
+    </section>
+
+    <!-- ============================= LAB 08 ============================= -->
+    <section class="view lab accent-8" id="lab-8" data-view="8" hidden>
+      <header class="lab-head">
+        <div class="lab-meta">
+          <span class="lab-no">08</span>
+          <span class="lab-icon"><svg class="icon"><use href="#i-reasoning"/></svg></span>
+          <span class="lab-cap">Capability 08 of 08</span>
+        </div>
+        <h2>Problem Solving and Reasoning</h2>
+        <p class="lab-def">AI can analyze complex situations, identify solutions, and assist in planning and decision-making.</p>
+        <div class="try-line"><span class="try-tag">Try it</span><span>Slide a tile yourself, then press <b>Solve with AI</b>. Watch A* search reason from the current board to the goal and prove its solution is the shortest.</span></div>
+      </header>
+
+      <div class="demo-grid">
+        <div class="demo-card">
+          <div class="card-head">
+            <div><span class="card-eyebrow">Sliding puzzle · A* search</span><h3>Reasoning, one move at a time</h3></div>
+            <span class="badge badge-lime">Optimal solver</span>
+          </div>
+
+          <div class="puzzle-layout">
+            <div class="board-shell">
+              <div class="puzzle-board" id="puzzleBoard" role="group" aria-label="8-puzzle board. Move a tile by clicking it when it is next to the empty space."></div>
+            </div>
+            <div class="puzzle-controls">
+              <div class="goal-card">
+                <div><span class="mini-label">Goal</span><small>Arrange tiles 1 → 8</small></div>
+                <div class="goal-grid" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span class="goal-blank"></span></div>
+              </div>
+              <div class="puzzle-status" id="puzzleStatus" role="status">Scrambled. Make a move, or let the AI solve it.</div>
+              <button class="btn btn-primary btn-block" type="button" id="puzzleSolve"><svg class="icon"><use href="#i-spark"/></svg><span id="puzzleSolveLabel">Solve with AI</span></button>
+              <button class="btn btn-ghost btn-block" type="button" id="puzzleShuffle"><svg class="icon"><use href="#i-shuffle"/></svg>Scramble tiles</button>
+              <p class="puzzle-tip">Click a tile next to the empty space to slide it. Watch <b>h</b> — the AI's estimated distance to the goal.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side" aria-label="Problem solving lab explanation">
+          <div class="side-card">
+            <div class="side-head"><h4>Reasoning trace</h4><span class="side-badge" id="puzzleBadge">Ready</span></div>
+            <div class="stat-grid">
+              <div class="stat"><span>Heuristic h</span><strong id="puzzleH">—</strong><small>Manhattan distance</small></div>
+              <div class="stat"><span>States explored</span><strong id="puzzleNodes">—</strong><small>By A* search</small></div>
+              <div class="stat"><span>Solution length</span><strong id="puzzleMoves">—</strong><small id="puzzleMovesSub">Moves</small></div>
+              <div class="stat"><span>Optimal?</span><strong id="puzzleOptimal" class="stat-text-sm">—</strong><small id="puzzleOptimalSub">A* guarantee</small></div>
+            </div>
+            <div class="trace-log" id="puzzleLog" aria-live="polite"></div>
+          </div>
+          <div class="side-card side-card-soft">
+            <h4>What's happening</h4>
+            <p>The AI treats the puzzle as a search problem. Each board is a <b>state</b>; each legal slide is an <b>action</b>. A* ranks states with <b>f = g + h</b>: <b>g</b> is the number of moves made so far, and <b>h</b> is the Manhattan distance — how many squares every tile is away from its goal.</p>
+            <p>Because h never overestimates the real remaining cost, the first solution A* finds is guaranteed to use the fewest moves. The same reasoning powers route planning, game-playing AI and scheduling systems.</p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="lab-foot">
+        <div class="seen"><span class="seen-label">Seen in</span><div class="seen-chips"><span class="seen-chip">Route planning</span><span class="seen-chip">Game-playing AI</span><span class="seen-chip">Logistics &amp; scheduling</span><span class="seen-chip">Diagnostic assistants</span></div></div>
+        <div class="pager-slot"></div>
+      </footer>
+    </section>
+
+  </div>
+
+  <footer class="site-foot">
+    <span>AI Capability Lab</span>
+    <span>Interactive demonstration of the eight capabilities of artificial intelligence.</span>
+  </footer>
+</main>
+
+<script src="js/utils.js"></script>
+<script src="js/learn.js"></script>
+<script src="js/nlp.js"></script>
+<script src="js/vision.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/decision.js"></script>
+<script src="js/forecast.js"></script>
+<script src="js/automation.js"></script>
+<script src="js/puzzle.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

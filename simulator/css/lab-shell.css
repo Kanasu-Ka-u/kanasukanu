@@ -1,0 +1,79 @@
+/* Lab shell: accent system, headers, demo cards, shared bits */
+.accent-1 { --a: #a78bfa; --ar: 167, 139, 250; }
+.accent-2 { --a: #22d3ee; --ar: 34, 211, 238; }
+.accent-3 { --a: #fbbf24; --ar: 251, 191, 36; }
+.accent-4 { --a: #f472b6; --ar: 244, 114, 182; }
+.accent-5 { --a: #34d399; --ar: 52, 211, 153; }
+.accent-6 { --a: #60a5fa; --ar: 96, 165, 250; }
+.accent-7 { --a: #fb923c; --ar: 251, 146, 60; }
+.accent-8 { --a: #a3e635; --ar: 163, 230, 53; }
+
+.lab { max-width: 1180px; margin: 0 auto; }
+.lab-head { margin-bottom: 22px; }
+.lab-meta { display: flex; align-items: center; gap: 9px; margin-bottom: 13px; }
+.lab-no {
+  padding: 5px 9px; border-radius: 9px; line-height: 1;
+  font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--a); background: rgba(var(--ar), 0.12); border: 1px solid rgba(var(--ar), 0.25);
+}
+.lab-icon {
+  width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px;
+  color: var(--a); background: rgba(var(--ar), 0.08);
+}
+.lab-icon .icon { width: 18px; height: 18px; }
+.lab-cap { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8194b3; }
+.lab-head h2 {
+  font-family: var(--font-display); font-weight: 700; color: #f8faff;
+  font-size: clamp(32px, 3.8vw, 50px); line-height: 1.04; letter-spacing: -0.02em;
+}
+.lab-def { margin-top: 11px; max-width: 860px; font-size: clamp(15.5px, 1.3vw, 18px); line-height: 1.6; color: #c0cce2; }
+.try-line {
+  display: flex; align-items: flex-start; gap: 10px; max-width: 930px; margin-top: 15px; padding: 10px 13px;
+  border-radius: 14px; font-size: 13.3px; line-height: 1.5; color: #d4def0;
+  background: linear-gradient(90deg, rgba(var(--ar), 0.1), rgba(var(--ar), 0.03));
+  border: 1px solid rgba(var(--ar), 0.16);
+}
+.try-tag {
+  flex: none; margin-top: 1px; padding: 2px 7px; border-radius: 7px;
+  font-family: var(--font-display); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--a); background: rgba(var(--ar), 0.14);
+}
+.try-line b { color: #fff; font-weight: 600; }
+
+.demo-grid { display: grid; grid-template-columns: minmax(0, 1fr) 318px; gap: 18px; align-items: start; }
+.demo-card {
+  position: relative; min-width: 0; padding: 22px 22px 20px; border-radius: 24px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(17, 25, 53, 0.95) 0%, rgba(10, 16, 36, 0.97) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.demo-card::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 140px; pointer-events: none;
+  background: radial-gradient(ellipse at 12% 0%, rgba(var(--ar), 0.1), transparent 68%);
+}
+.demo-card > * { position: relative; z-index: 1; }
+
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+.card-head-wrap { flex-wrap: wrap; }
+.card-eyebrow {
+  display: block; margin-bottom: 5px; font-family: var(--font-display); font-size: 10.3px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--a, #a5b4fc);
+}
+.card-head h3 {
+  font-family: var(--font-display); font-size: clamp(20px, 2vw, 25px); font-weight: 600;
+  line-height: 1.15; letter-spacing: -0.01em; color: #f7f9ff;
+}
+.card-sub { margin: -6px 0 15px; font-size: 12.8px; line-height: 1.55; color: #8fa1bf; }
+.card-head .badge { margin-top: 2px; }
+
+.demo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 13px; }
+.demo-actions .action-status { flex: 1; min-width: 170px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 5px 13px; padding-top: 3px; font-size: 11.5px; color: #9cafcb; }
+.legend > span { display: inline-flex; align-items: center; white-space: nowrap; }
+.legend-dot { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; }
+.legend-data { background: #e2e8f0; }
+.legend-ai { background: var(--a, #a78bfa); box-shadow: 0 0 8px rgba(var(--ar, 167, 139, 250), 0.6); }
+
+@keyframes logIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes resultIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
