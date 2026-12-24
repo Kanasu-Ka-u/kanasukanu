@@ -219,8 +219,47 @@ footer a{color:var(--yel)}
 <style>/* legacy removed in Maker Lab redesign */</style>
 <style>/* legacy removed in Maker Lab redesign */</style>
 <style>/* legacy removed in Maker Lab redesign */</style>
+<style>
+/* ---------- registration gate (OTP) ---------- */
+html.reg-locked{overflow:hidden}
+html.reg-locked body{overflow:hidden}
+html.reg-locked body>*:not(#regGate):not(#regUserChip):not(script){filter:blur(7px);pointer-events:none;user-select:none}
+#regGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(28,20,40,.58);backdrop-filter:blur(3px);overflow-y:auto}
+#regGate[hidden]{display:none!important}
+.reg-card{background:var(--paper2);border:3px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);max-width:480px;width:100%;padding:28px 26px;margin:auto}
+.reg-badge{display:inline-block;background:var(--yel);border:2px solid var(--ink);border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 13px;box-shadow:2px 2px 0 var(--ink)}
+.reg-card h2{font-family:var(--disp);font-size:26px;font-weight:800;margin:14px 0 8px;line-height:1.15}
+.reg-sub{font-size:14px;color:#53456B;margin-bottom:18px}
+.reg-field{margin-bottom:13px}
+.reg-field label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.03em;margin-bottom:5px}
+.reg-field input,.reg-field select{font:inherit;font-size:15px;font-weight:600;width:100%;padding:11px 14px;border:2.5px solid var(--ink);border-radius:12px;background:#fff}
+.reg-consent{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#453857;margin:4px 0 16px;cursor:pointer}
+.reg-consent input{margin-top:2px;width:17px;height:17px;accent-color:var(--vio);flex:none;cursor:pointer}
+.reg-btn{font:inherit;display:block;width:100%;background:var(--grad);color:#fff;font-weight:800;font-size:16px;padding:13px 20px;border:2.5px solid var(--ink);border-radius:999px;box-shadow:var(--sh-sm);cursor:pointer;transition:.15s}
+.reg-btn:hover:not(:disabled){transform:translate(-1px,-2px);box-shadow:4px 5px 0 var(--ink)}
+.reg-btn:disabled{opacity:.6;cursor:wait}
+.reg-error{background:var(--tint-pink);border:2px solid var(--red);color:#8A2432;border-radius:10px;padding:9px 13px;font-size:13.5px;font-weight:600;margin:0 0 14px}
+.reg-demo{background:#FFF3CD;border:2px dashed #B7791F;color:#7A5410;border-radius:10px;padding:9px 13px;font-size:13.5px;margin-bottom:14px}
+.reg-demo b{font-size:17px;letter-spacing:2px}
+.otp-boxes{display:flex;gap:8px;justify-content:space-between;margin:16px 0 14px}
+.reg-otp{font:inherit;width:52px;height:58px;text-align:center;font-size:24px;font-weight:800;border:2.5px solid var(--ink);border-radius:13px;background:#fff;box-shadow:var(--sh-sm)}
+.reg-otp:focus{outline:3px solid var(--vio);outline-offset:1px}
+.reg-otp.shake{animation:regShake .3s}
+@keyframes regShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.reg-links{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.reg-links button{font:inherit;font-size:13.5px;font-weight:700;background:none;border:none;color:var(--vio);cursor:pointer;padding:4px 2px;text-decoration:underline}
+.reg-links button:disabled{color:var(--mut);cursor:default;text-decoration:none}
+.reg-note{font-size:12px;color:var(--mut);margin-top:16px;text-align:center}
+#regUserChip{position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;box-shadow:var(--sh-sm);padding:8px 8px 8px 16px;font-size:13px;font-weight:700}
+#regUserChip[hidden]{display:none!important}
+#regUserChip .reg-ok{color:var(--grn);font-weight:800}
+#regLogoutBtn{font:inherit;font-size:12.5px;font-weight:800;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+@media (max-width:480px){.reg-otp{width:44px;height:52px;font-size:21px}.reg-card{padding:22px 18px}}
+@media print{#regGate,#regUserChip{display:none!important}html.reg-locked body>*:not(#regGate):not(script){display:none!important}}
+</style>
 </head>
 <body>
+<script>try{var _r=JSON.parse(localStorage.getItem('kkToolRegistration')||'null');if(!_r||!_r.email||!_r.verifiedAt||(Date.now()-_r.verifiedAt)>2592e6){localStorage.removeItem('kkToolRegistration');document.documentElement.classList.add('reg-locked');}}catch(e){document.documentElement.classList.add('reg-locked');}</script>
 
 <!-- ===================== TOP NAV ===================== -->
 <header class="topbar">
@@ -960,5 +999,245 @@ if(mw && fine){
 })();
 </script>
 <img src="assets/free-ai-tools-school-trainingassets/ceo-image.jpg" alt="CEO" style="width:100%;height:100%;object-fit:cover;" />
+<!-- ===================== REGISTRATION GATE (OTP) ===================== -->
+<div id="regGate" role="dialog" aria-modal="true" aria-labelledby="regTitle">
+  <div class="reg-card">
+    <span class="reg-badge">Free registration · 1 minute</span>
+    <h2 id="regTitle">Register to access the free AI tools</h2>
+    <p class="reg-sub">Enter your details and verify your email with a one-time code (OTP). Then all 69 tools, demos and the comparison matrix unlock instantly — no password to remember.</p>
+
+    <form id="regForm" novalidate>
+      <div class="reg-field">
+        <label for="regName">Full name *</label>
+        <input id="regName" name="name" type="text" autocomplete="name" placeholder="e.g. Priya Sharma" required>
+      </div>
+      <div class="reg-field">
+        <label for="regEmail">Email address *</label>
+        <input id="regEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      </div>
+      <div class="reg-field">
+        <label for="regRole">I am a *</label>
+        <select id="regRole" name="role">
+          <option value="Teacher">Teacher</option>
+          <option value="Student">Student</option>
+          <option value="Parent">Parent</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="reg-field">
+        <label for="regSchool">School / college / organisation <span style="color:var(--mut);font-weight:600">(optional)</span></label>
+        <input id="regSchool" name="school" type="text" autocomplete="organization" placeholder="e.g. Greenwood High School">
+      </div>
+      <label class="reg-consent"><input id="regConsent" type="checkbox"> I confirm this email is mine and I agree to receive a one-time verification code (OTP) on it.</label>
+      <p class="reg-error" id="regError" role="alert" hidden></p>
+      <button class="reg-btn" id="regSendBtn" type="submit">Send OTP to my email →</button>
+    </form>
+
+    <div id="otpStep" hidden>
+      <p style="font-size:14.5px;color:#453857">We sent a 6-digit code to <b id="otpEmailEcho"></b>. Enter it below — it expires in <b id="otpTimer">10:00</b>.</p>
+      <div class="reg-demo" id="demoOtpBox" hidden>🧪 <b>Demo mode</b> (email service not configured yet): your code is <b id="demoOtpValue"></b></div>
+      <div class="otp-boxes" id="otpBoxes">
+        <input class="reg-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1">
+        <input class="reg-otp" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+        <input class="reg-otp" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+        <input class="reg-otp" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+        <input class="reg-otp" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+        <input class="reg-otp" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+      </div>
+      <p class="reg-error" id="otpError" role="alert" hidden></p>
+      <button class="reg-btn" id="otpVerifyBtn" type="button">Verify &amp; unlock tools →</button>
+      <div class="reg-links">
+        <button id="otpBackBtn" type="button">← Change email</button>
+        <button id="otpResendBtn" type="button">Resend code</button>
+      </div>
+    </div>
+
+    <p class="reg-note">Your email is used only for this verification and site updates. You stay signed in on this device for 30 days.</p>
+  </div>
+</div>
+<div id="regUserChip" hidden><span class="reg-ok">✓</span><span id="regUserText"></span><button id="regLogoutBtn" type="button">Logout</button></div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY='kkToolRegistration', MAXAGE=2592e6; /* 30 days */
+  var gate=document.getElementById('regGate');
+  var chip=document.getElementById('regUserChip');
+  var form=document.getElementById('regForm');
+  var otpStep=document.getElementById('otpStep');
+  var regError=document.getElementById('regError');
+  var otpError=document.getElementById('otpError');
+  var sendBtn=document.getElementById('regSendBtn');
+  var verifyBtn=document.getElementById('otpVerifyBtn');
+  var resendBtn=document.getElementById('otpResendBtn');
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('.reg-otp'));
+  var pending=null; /* {token,exp} from server, or null in local demo mode */
+  var pendingExp=0;
+  var localDemoOtp=null, attempts=0, timerId=null, resendAt=0;
+
+  function stored(){
+    try{var r=JSON.parse(localStorage.getItem(KEY)||'null');
+      if(r&&r.email&&r.verifiedAt&&(Date.now()-r.verifiedAt)<=MAXAGE) return r;}catch(e){}
+    return null;
+  }
+  function details(){
+    return {
+      name:document.getElementById('regName').value.trim(),
+      email:document.getElementById('regEmail').value.trim().toLowerCase(),
+      role:document.getElementById('regRole').value,
+      school:document.getElementById('regSchool').value.trim()
+    };
+  }
+  function showError(el,msg){ el.textContent=msg; el.hidden=false; }
+  function hideError(el){ el.hidden=true; el.textContent=''; }
+  function stopTimers(){ if(timerId){clearInterval(timerId);timerId=null;} }
+
+  function unlock(reg){
+    stopTimers();
+    try{localStorage.setItem(KEY,JSON.stringify(reg));}catch(e){}
+    document.documentElement.classList.remove('reg-locked');
+    if(gate) gate.remove();
+    document.getElementById('regUserText').textContent=reg.email;
+    chip.hidden=false;
+  }
+  function alreadyRegistered(){
+    var reg=stored();
+    if(reg){ unlock(reg); return true; }
+    try{localStorage.removeItem(KEY);}catch(e){}
+    return false;
+  }
+
+  function showOtpStep(data){
+    attempts=0;
+    form.hidden=true;
+    otpStep.hidden=false;
+    document.getElementById('otpEmailEcho').textContent=details().email;
+    hideError(otpError);
+    boxes.forEach(function(b){b.value='';});
+    var demoBox=document.getElementById('demoOtpBox');
+    if(data.demoOtp){
+      document.getElementById('demoOtpValue').textContent=data.demoOtp;
+      demoBox.hidden=false;
+    } else { demoBox.hidden=true; }
+    pending=data.token?{token:data.token,exp:data.exp}:null;
+    pendingExp=data.exp||0;
+    localDemoOtp=data.token?null:data.demoOtp;
+    resendAt=Date.now()+30000;
+    stopTimers();
+    timerId=setInterval(function(){
+      var left=Math.max(0,(pendingExp||Date.now())-Date.now());
+      var m=Math.floor(left/60000), s=Math.floor(left%60000/1000);
+      document.getElementById('otpTimer').textContent=m+':'+('0'+s).slice(-2);
+      if(left<=0){
+        stopTimers();
+        showError(otpError,'This code has expired. Please resend a new code.');
+        resendBtn.disabled=false; resendBtn.textContent='Resend code';
+      }
+      var wait=Math.ceil((resendAt-Date.now())/1000);
+      if(wait>0){ resendBtn.disabled=true; resendBtn.textContent='Resend code ('+wait+'s)'; }
+      else { resendBtn.disabled=false; resendBtn.textContent='Resend code'; }
+    },250);
+    boxes[0].focus();
+  }
+
+  function sendOtp(){
+    var d=details();
+    hideError(regError);
+    if(d.name.length<2){ showError(regError,'Please enter your full name.'); document.getElementById('regName').focus(); return Promise.resolve(false); }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)){ showError(regError,'Please enter a valid email address.'); document.getElementById('regEmail').focus(); return Promise.resolve(false); }
+    if(!document.getElementById('regConsent').checked){ showError(regError,'Please tick the confirmation box so we can email you the code.'); return Promise.resolve(false); }
+    sendBtn.disabled=true; sendBtn.textContent='Sending code…';
+    return fetch('/api/send-otp',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)
+    }).then(function(res){
+      return res.json().catch(function(){ throw new Error('__noapi__'); }).then(function(data){
+        if(!res.ok||!data.ok) throw new Error(data.error||'Could not send the code. Please try again.');
+        return data;
+      });
+    }).then(function(data){
+      sendBtn.disabled=false; sendBtn.textContent='Send OTP to my email →';
+      showOtpStep(data);
+      return true;
+    }).catch(function(err){
+      sendBtn.disabled=false; sendBtn.textContent='Send OTP to my email →';
+      if(err&&err.message==='__noapi__'||err instanceof TypeError){
+        /* Serverless API not reachable (e.g. opened as a local file):
+           local preview mode so the flow can still be tested. */
+        var otp=String(Math.floor(100000+Math.random()*900000));
+        showOtpStep({demoOtp:otp,exp:Date.now()+600000});
+        return true;
+      }
+      showError(regError,err&&err.message?err.message:'Could not send the code. Please try again.');
+      return false;
+    });
+  }
+
+  function otpValue(){ return boxes.map(function(b){return b.value;}).join(''); }
+
+  function verifyOtp(){
+    var otp=otpValue();
+    hideError(otpError);
+    if(otp.length<6){ showError(otpError,'Please enter all 6 digits of the code.'); return; }
+    if(pendingExp&&Date.now()>pendingExp){ showError(otpError,'This code has expired. Please resend a new code.'); return; }
+    attempts++; verifyBtn.disabled=true; verifyBtn.textContent='Verifying…';
+    var done=function(ok,msg){
+      verifyBtn.disabled=false; verifyBtn.textContent='Verify & unlock tools →';
+      if(ok){
+        var d=details();
+        unlock({name:d.name,email:d.email,role:d.role,school:d.school,verifiedAt:Date.now()});
+      } else {
+        boxes.forEach(function(b){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');b.value='';});
+        boxes[0].focus();
+        showError(otpError, attempts>=5 ? 'Too many wrong tries. Please resend a new code.' : msg);
+        if(attempts>=5) pending=null;
+      }
+    };
+    if(pending){
+      fetch('/api/verify-otp',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(Object.assign(details(),{otp:otp,token:pending.token,exp:pending.exp}))
+      }).then(function(res){ return res.json().catch(function(){return {};}).then(function(data){
+        done(res.ok&&data.ok, data.error||'Incorrect code. Please check the code in your email and try again.');
+      });}).catch(function(){ done(false,'Could not reach the verification server. Please try again.'); });
+    } else {
+      setTimeout(function(){ done(otp===localDemoOtp,'Incorrect code. Please check the code and try again.'); },350);
+    }
+  }
+
+  form.addEventListener('submit',function(ev){ ev.preventDefault(); sendOtp(); });
+  verifyBtn.addEventListener('click',verifyOtp);
+  document.getElementById('otpBackBtn').addEventListener('click',function(){
+    stopTimers(); otpStep.hidden=true; form.hidden=false;
+    document.getElementById('regName').focus();
+  });
+  resendBtn.addEventListener('click',function(){
+    if(resendBtn.disabled) return;
+    boxes.forEach(function(b){b.value='';});
+    sendOtp();
+  });
+  document.getElementById('regLogoutBtn').addEventListener('click',function(){
+    try{localStorage.removeItem(KEY);}catch(e){}
+    location.reload();
+  });
+  boxes.forEach(function(box,i){
+    box.addEventListener('input',function(){
+      box.value=box.value.replace(/\D/g,'').slice(-1);
+      if(box.value&&i<boxes.length-1) boxes[i+1].focus();
+      if(otpValue().length===6) verifyOtp();
+    });
+    box.addEventListener('keydown',function(ev){
+      if(ev.key==='Backspace'&&!box.value&&i>0) boxes[i-1].focus();
+      if(ev.key==='Enter'){ ev.preventDefault(); verifyOtp(); }
+    });
+    box.addEventListener('paste',function(ev){
+      ev.preventDefault();
+      var text=((ev.clipboardData||window.clipboardData).getData('text')||'').replace(/\D/g,'').slice(0,6);
+      text.split('').forEach(function(ch,j){ boxes[j].value=ch; });
+      if(text.length<6) boxes[text.length].focus(); else verifyOtp();
+    });
+  });
+
+  if(!alreadyRegistered()&&document.getElementById('regName')) document.getElementById('regName').focus();
+})();
+</script>
 </body>
 </html>

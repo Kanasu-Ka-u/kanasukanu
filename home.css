@@ -288,3 +288,20 @@
   .ticker-track{animation:none;}
   .hero-scroll .scroll-line{animation:none;}
 }
+
+/* courses & prices + batch strip + enrol form + journal field note */
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.course-card{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:28px;box-shadow:6px 6px 0 var(--ink);transition:.28s var(--ease);display:flex;flex-direction:column;}
+.course-card:hover{transform:translateY(-5px) rotate(-.4deg);}
+.course-card .clean{flex:1;}
+.course-featured{border-color:var(--org);}
+.course-tag{display:inline-block;align-self:flex-start;background:var(--yel);border:2px solid var(--ink);border-radius:999px;padding:4px 13px;font-family:var(--font-display);font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;}
+.course-price{display:flex;align-items:baseline;gap:10px;font-family:var(--font-display);font-weight:800;font-size:2.3rem;line-height:1;color:var(--ink);margin-bottom:12px;}
+.course-price small{font-family:var(--font-body);font-size:.85rem;font-weight:700;color:var(--muted);}
+.course-card p{color:var(--muted);line-height:1.66;font-size:.95rem;}
+.batch-strip{margin-top:26px;background:var(--ink);color:#E6DEF7;border:2px solid var(--ink);border-radius:18px;padding:20px 24px;display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center;font-size:.92rem;box-shadow:5px 5px 0 rgba(28,20,40,.3);}
+.batch-strip b{color:var(--yel);}
+.batch-strip .text-link{color:var(--yel);}
+.field-note{margin-top:8px;color:var(--muted);line-height:1.7;}
+.enroll-form-card{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:32px;box-shadow:6px 6px 0 var(--ink);}
+@media(max-width:1024px){.course-grid{grid-template-columns:1fr;}}
